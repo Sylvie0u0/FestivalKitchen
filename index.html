@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, patient teacher; a friend's kitchen, not a textbook.
+   IDEA: a red tear-off almanac calendar (黄历) hanging in a Chinese kitchen.
+   PICTURE: the next festival as a big torn calendar page; the rest hang below as a dated list.
+   COLOUR and TYPE: vermilion + paper white + gold accent; DM Serif Display titles, Figtree text, Noto Serif SC for characters.
+   LAYOUT: red band with the almanac page, then the list; recipe pages use tabs and a checklist column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#1a1111);--ink:light-dark(#2a1a17,#f6ece6);--mute:light-dark(#6e5a55,#c4b0a8);
+--red:light-dark(#b8202b,#8f1a22);--red2:light-dark(#d63a2f,#c7392e);--gold:#e6b422;--card:light-dark(#ffffff,#241818);
+--line:light-dark(#ecdcd5,#3d2a28);--t0:light-dark(#2e7d4f,#7fd1a0);--t1:light-dark(#9a6a00,#f0c35a);--t2:light-dark(#b8202b,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.zh{font-family:"Noto Serif SC",serif;font-weight:900}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header.top{background:var(--red);color:#fff7ee}
+.brand{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand h1{font-size:clamp(32px,5vw,52px)}
+.brand p{margin:6px 0 0;max-width:60ch;color:#ffe3d6}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
+.page{position:relative;background:#fffaf2;color:#2a1a17;border-radius:6px;padding:28px 28px 30px;box-shadow:0 18px 40px #0005;text-decoration:none;display:block;transform:rotate(-1.2deg);transition:transform .3s}
+.page:hover{transform:rotate(0) translateY(-4px)}
+.page::before{content:"";position:absolute;left:0;right:0;top:-10px;height:14px;background:radial-gradient(circle at 7px 7px,var(--red) 5px,transparent 6px) 0 0/22px 14px repeat-x}
+.page .ribbon{display:inline-block;background:var(--gold);color:#3a2400;font-weight:700;font-size:14px;padding:4px 10px;border-radius:99px}
+.page .day{font-family:"DM Serif Display",serif;font-size:clamp(96px,16vw,168px);line-height:.9;color:var(--red2);margin:12px 0 0}
+.page .mon{font-weight:700;font-size:18px}
+.page .nm{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px;border-top:2px dashed #e4cfc4;padding-top:14px}
+.page .nm h2{font-size:32px}.page .nm .zh{font-size:28px;color:var(--red2)}
+.page .cd{margin-top:8px;color:#6e5a55}
+.page .go{margin-top:16px;display:inline-block;background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700}
+.heroText h2{font-size:clamp(32px,4vw,44px)}
+.heroText p{color:#ffe3d6;max-width:52ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend span{background:#0002;border-radius:99px;padding:4px 12px;font-size:14px}
+.list{display:grid;gap:12px;margin-top:18px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;transition:border-color .2s}
+.row:hover{border-color:var(--red2)}
+.row.next{border:2px solid var(--gold)}
+.dt{text-align:center;border-right:1px solid var(--line);padding-right:14px}
+.dt b{display:block;font-family:"DM Serif Display",serif;font-size:40px;line-height:1;color:var(--red2)}
+.dt small{font-weight:700;font-size:13px;color:var(--mute);white-space:nowrap}
+.row h3{font-size:24px}.row .zh{font-size:18px;color:var(--red2);margin-left:6px;font-weight:700}
+.row p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.away{font-size:14px;color:var(--mute);white-space:nowrap;text-align:right}
+.tag{display:inline-block;background:var(--gold);color:#3a2400;border-radius:99px;font-size:13px;font-weight:700;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.sect h2{font-size:32px}
+.sm{font-size:14px;color:var(--mute)}
+/* festival page */
+.back{display:inline-flex;align-items:center;gap:6px;color:#ffe3d6;text-decoration:none;font-weight:600;min-height:44px}
+.fhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.fhead h1{font-size:clamp(34px,5vw,52px)}
+.fhead .big{font-size:clamp(56px,9vw,96px);color:#ffd8c2;line-height:1}
+.fhead p{color:#ffe3d6;max-width:68ch;margin:12px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.facts span{background:#0002;border-radius:99px;padding:4px 12px;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.recipe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);align-items:start}
+.rtitle h2{font-size:clamp(28px,3.5vw,40px)}.rtitle .zh{color:var(--red2);font-size:22px;font-weight:700}
+.rtitle p{margin:8px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.note{background:light-dark(#fff4d6,#3a2e12);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:24px;margin-bottom:6px}
+.zip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.zip input{width:9em;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.btn{min-height:44px;padding:10px 16px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;background:light-dark(#fbeee8,#3a2423);text-decoration:none;font-weight:600;font-size:15px}
+.switch{display:flex;gap:10px;align-items:flex-start;margin:12px 0;cursor:pointer}
+.switch input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+ul.ing{list-style:none;margin:10px 0 0;padding:0}
+ul.ing li{border-top:1px solid var(--line);padding:10px 0}
+ul.ing label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+ul.ing input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+ul.ing .q{font-weight:700;white-space:nowrap}
+ul.ing li.got .nmx{text-decoration:line-through;color:var(--mute)}
+.av{display:inline-block;font-size:13px;font-weight:700;margin-left:4px;white-space:nowrap}
+.av0{color:var(--t0)}.av1{color:var(--t1)}.av2{color:var(--t2)}
+.bk{font-size:14px;color:var(--mute);margin:4px 0 0 34px}
+.bk b{color:var(--ink)}
+.bk a{font-weight:600}
+.swapped{font-size:13px;color:var(--t0);font-weight:700}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--t0);transition:width .3s}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+ol.steps .why{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+ol.steps .why::before{content:"Why: ";font-weight:700;color:var(--t1)}
+textarea{width:100%;min-height:140px;font:15px/1.5 Figtree,sans-serif;border-radius:8px;border:1px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero,.recipe{grid-template-columns:minmax(0,1fr)}.fhead{grid-template-columns:minmax(0,1fr)}.fhead .big{display:none}}
+@media(max-width:600px){.row{grid-template-columns:70px minmax(0,1fr)}.away{grid-column:2;text-align:left}.dt b{font-size:32px}.page{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><header class="top band"><div class="wrap"><h1>Festival Kitchen</h1><p>Loading the calendar…</p></div></header></div>
+<footer class="band"><div class="wrap">Festival dates follow the Chinese lunar calendar (Winter Solstice and Qingming follow the sun), so they move each year. Store availability labels describe what is typical in US grocery stores; this site cannot see any store's real shelves, so call ahead or use the search links for a specific item.</div></footer>
+<script>
+{
+/* ---------- tiers ---------- */
+const TIER=["Any supermarket","Big supermarket · international aisle","Asian grocery"];
+/* ingredient: "qty|name|tier|backup" */
+const F=[
+{id:"winter-solstice",en:"Winter Solstice",zh:"冬至",py:"Dōngzhì",
+ dates:["2025-12-21","2026-12-22","2027-12-22","2028-12-21"],
+ rule:"Follows the sun: the shortest day of the year",
+ short:"The longest night. Families gather for a warm winter meal.",
+ about:"Dongzhi marks the longest night of the year. From here the days get longer, so it was seen as the turning point of winter, and an old saying calls it 'as big as New Year.' In the north people eat dumplings; a folk rhyme says if you skip them, your ears will freeze. In the south it is a family feast, often with sweet rice balls (tangyuan) whose round shape means 'together.'",
+ v:{
+ n:{t:"Lamb & carrot dumplings",zh:"羊肉胡萝卜饺子",d:"Boiled dumplings with a juicy, gently spiced lamb filling. Lamb is the classic warming winter meat in northern China.",time:"1 h 45 min",yield:"About 40 dumplings",
+  ing:["2 cups|all-purpose flour|0","3/4 cup|cold water|0","1 lb|ground lamb|1|ground beef or pork","2|carrots, finely grated|0","1 small|yellow onion, minced|0","1 tbsp|fresh ginger, grated|0","2 tbsp|soy sauce|0","1 tbsp|Shaoxing rice wine|2|dry sherry","1/2 tsp|ground Sichuan peppercorn|2|1/2 tsp black pepper + a pinch of ground coriander","2 tbsp|neutral oil (canola, vegetable)|0","1 tsp|toasted sesame oil|1|leave it out","1 tsp|salt|0","3 tbsp|Chinese black vinegar, for dipping|2|2 tbsp rice vinegar + 1 tbsp balsamic"],
+  steps:["Mix flour and water with chopsticks or a fork until shaggy, then knead 5 minutes into a smooth ball. Cover and rest 30 minutes.|Resting relaxes the gluten, so the dough rolls thin without shrinking back.","In a big bowl, mix lamb, soy sauce, wine, ginger, pepper and salt. Stir hard in one direction, adding 3 tbsp water a spoonful at a time, until the meat looks sticky.|Stirring one way builds a sticky protein web that holds the water, which becomes the juice inside each dumpling.","Fold in the carrot, onion, oil and sesame oil.|Oil coats the carrot so it does not leak water into the filling.","Roll the dough into a rope, cut into 40 pieces, flatten each with your palm, then roll into 3-inch circles that are thinner at the edges.|Thin edges mean the pinched seam is not doughy.","Put 1 heaping tsp of filling in the center, fold into a half-moon and pinch the edges shut. Keep finished dumplings on a floured tray.","Boil a large pot of water. Add dumplings, stir gently so none stick. When it boils again, add 1/2 cup cold water. Repeat twice more; they are done when puffed and floating.|Cold water lowers the temperature, giving the filling time to cook through before the skins burst.","Serve hot with black vinegar, a little minced garlic and chili oil if you like."],
+  tip:"Short on time? Store-bought round dumpling wrappers (international aisle or Asian grocery) replace steps 1 and 4."},
+ nv:{t:"Shiitake, cabbage & tofu potstickers",zh:"香菇白菜豆腐锅贴",d:"Vegan dumplings, pan-fried so the bottoms turn crisp and golden.",time:"1 h 30 min",yield:"About 36 potstickers",
+  ing:["2 cups|all-purpose flour|0","3/4 cup|hot water|0","8 oz|firm tofu|0","6|dried shiitake mushrooms|1|6 oz fresh cremini mushrooms, chopped","1/2 head|napa cabbage|1|green cabbage","1|carrot, grated|0","2|scallions, chopped|0","1 tbsp|fresh ginger, grated|0","2 tbsp|soy sauce|0","1 tbsp|toasted sesame oil|1|extra neutral oil","1/2 tsp|white pepper|0","1 tsp|salt (half for the cabbage)|0","3 tbsp|neutral oil for frying|0"],
+  steps:["Make the dough as for regular dumplings: mix, knead 5 minutes, rest 30 minutes covered.|Hot water makes a softer dough that holds up well to pan-frying.","Soak the shiitake in warm water for 30 minutes, then squeeze and dice them.|Dried shiitake have much deeper flavor than fresh, which matters when there is no meat.","Chop the cabbage finely, toss with 1/2 tsp salt, wait 10 minutes, then squeeze out the water with your hands.|Salt pulls water out of the cabbage. Without this, the filling turns soggy and the dumplings tear.","Press the tofu with a towel, crumble it, and mix with mushrooms, cabbage, carrot, scallion, ginger, soy sauce, sesame oil, pepper and the rest of the salt.","Roll and fill the wrappers as in the meat version.","Heat oil in a nonstick pan. Lay potstickers flat side down, fry 2 minutes until golden. Pour in 1/3 cup water, cover, and steam 6 minutes. Uncover and cook until the bottoms crisp again.|Frying, then steaming, then frying gives a crisp base and a soft cooked top."]},
+ s:{t:"Chinese sausage rice (claypot-style)",zh:"腊味煲仔饭",d:"In Guangdong, the winter solstice feast is a big deal, and cured meats are the stars of the season. This makes the famous crispy-bottomed rice in an ordinary heavy pot.",time:"1 h (30 min is soaking)",yield:"Serves 3",
+  ing:["1 1/2 cups|jasmine rice|0","1 3/4 cups|water|0","2|Chinese sausages (lap cheong)|2|4 oz sweet smoked sausage or kielbasa + 1 tsp honey","4|dried shiitake mushrooms|1|4 fresh shiitake","2 heads|baby bok choy|1|a handful of spinach","1|egg (optional)|0","2 tbsp|light soy sauce|0","1 tbsp|dark soy sauce|2|1 more tbsp soy sauce + 1/2 tsp molasses","1 tsp|sugar|0","2 tbsp|neutral oil|0"],
+  steps:["Rinse the rice 3 times, then soak in the measured water for 30 minutes. Soak the mushrooms separately.|Soaking lets the rice cook evenly in a short time, so the bottom crisps before the top dries out.","Brush a heavy pot with 1 tbsp oil. Add rice and its water, bring to a boil, then cover and turn to low for 10 minutes.","Lay sliced sausage and mushrooms on top (and crack the egg on if using). Cover and cook 8 more minutes.|The sausage fat melts down into the rice as it steams.","Drizzle 1 tbsp oil around the inside edge of the pot. Turn heat to medium for 2–3 minutes, until you hear crackling.|This is what makes the prized crispy layer at the bottom.","Meanwhile, blanch the bok choy 1 minute. Warm the soy sauces, sugar and 2 tbsp water together.","Add the greens, pour the sauce over, and mix at the table, scraping up the crispy bits."]},
+ sv:{t:"Red & white tangyuan in ginger syrup",zh:"姜汤冬至圆",d:"Small chewy rice balls in a warming ginger syrup. Round shapes mean reunion. Vegan.",time:"40 min",yield:"Serves 4",
+  ing:["1 cup|glutinous (sweet) rice flour|1|mochiko sweet rice flour","about 1/2 cup|warm water|0","1 tsp|beet juice or a drop of red food coloring|0","3 inches|fresh ginger, sliced|0","1/3 cup|Chinese brown slab sugar|2|dark brown sugar","4 cups|water for the syrup|0","4|dried jujubes / red dates (optional)|2|a few raisins"],
+  steps:["Simmer ginger, sugar, jujubes and 4 cups water for 15 minutes.|Long simmering pulls out ginger's heat, which is the 'warming' point of this dish.","Mix flour with warm water a little at a time until it feels like soft play-dough, not sticky.|Glutinous rice flour has no gluten, so you knead only until smooth. You cannot overwork it.","Split the dough in half; knead the coloring into one half.","Roll into marble-sized balls.","Boil the balls in a separate pot of plain water. When they float, cook 1 more minute.|Cooking them separately keeps the syrup clear instead of cloudy with starch.","Scoop the balls into bowls and ladle the hot ginger syrup over them."]}
+ }},
+{id:"laba",en:"Laba Festival",zh:"腊八节",py:"Làbā",
+ dates:["2026-01-26","2027-01-15","2028-01-04","2029-01-22"],
+ rule:"8th day of the 12th lunar month",
+ short:"A many-grain porridge that starts the countdown to New Year.",
+ about:"Laba is the 8th day of the last lunar month. It comes from Buddhist tradition: temples gave out porridge to celebrate the Buddha's enlightenment. Today it is a cozy, everyday holiday, and it signals that New Year preparations have begun. In the north, people also pickle garlic in vinegar on this day so it is ready for New Year dumplings.",
+ v:{
+ n:{t:"Eight-treasure Laba congee",zh:"腊八粥",d:"A thick, lightly sweet porridge of rice, beans and dried fruit. 'Eight' just means 'many'; use what you have.",time:"Overnight soak + 1 h 45 min",yield:"Serves 6",note:"This northern classic is naturally vegan.",
+  ing:["1/3 cup|glutinous (sweet) rice|2|arborio rice","1/4 cup|short-grain rice|0","1/4 cup|red adzuki beans|1|small red beans","1/4 cup|mung beans|1|green lentils","1/4 cup|millet|1|steel-cut oats","2 tbsp|raw peanuts|0","8|dried jujubes / red dates|2|4 Medjool dates, chopped","12|dried lotus seeds|2|8 roasted chestnuts, halved","2 tbsp|goji berries|1|dried cranberries","3 tbsp|rock sugar|2|brown sugar","9 cups|water|0"],
+  steps:["Soak the adzuki beans, mung beans, peanuts and lotus seeds overnight.|Beans take far longer to soften than rice. Soaking evens out the cooking times.","Simmer the soaked beans, peanuts and lotus seeds in 9 cups water for 40 minutes.","Add both rices and the millet. Simmer 45 minutes more, stirring often, especially near the end.|Glutinous rice releases sticky starch that thickens the porridge but also sticks to the pot bottom.","Add the jujubes for the last 15 minutes and the goji berries for the last 5.|Goji turn mushy and bitter if cooked too long.","Stir in sugar to taste. Thin with hot water if it gets too thick."]},
+ nv:{t:"Laba garlic",zh:"腊八蒜",d:"Garlic cloves soaked in vinegar until they turn jade green. Started on Laba, eaten with New Year dumplings. Vegan.",time:"10 min + 2–3 weeks waiting",yield:"1 jar",note:"Northern Laba congee is already vegan, so this tab shows the other northern Laba tradition.",
+  ing:["1 lb|garlic cloves, peeled|0","1 1/2 cups|Chinese rice vinegar|1|white wine vinegar","2 tbsp|sugar (optional)|0","1|clean, dry glass jar with lid|0"],
+  steps:["Trim the hard root ends off the cloves. Make sure they are completely dry.|Water on the garlic can let mold grow.","Pack the garlic into the jar. Stir sugar into the vinegar and pour over until fully covered.","Seal and keep in a cool, dark place. Check after 10 days.|The green color is a natural reaction between garlic's sulfur compounds and the acid. It is safe and expected.","When the cloves are evenly green (2–3 weeks), they are ready. Serve with dumplings; the vinegar is a dipping sauce too."]},
+ s:{t:"Savory Laba congee with pork",zh:"咸腊八粥",d:"In parts of the south, Laba porridge is savory: rice and beans cooked with pork, mushrooms and root vegetables.",time:"Overnight soak + 1 h 30 min",yield:"Serves 5",
+  ing:["3/4 cup|short-grain rice|0","1/4 cup|red adzuki beans|1|small red beans","1/4 cup|raw peanuts|0","6 oz|pork shoulder, diced|0","5|dried shiitake mushrooms|1|5 fresh shiitake","1 cup|taro, diced|2|potato or sweet potato","1|carrot, diced|0","2 tbsp|dried shrimp (optional)|2|leave out, or 1 tsp fish sauce","1 inch|ginger, sliced|0","2 handfuls|leafy greens|0","1 1/2 tsp|salt, white pepper to taste|0","8 cups|water|0"],
+  steps:["Soak beans and peanuts overnight; soak mushrooms and shrimp 30 minutes before cooking.","Brown the pork with ginger in a little oil.|Browning adds a deeper, meaty flavor to the whole pot.","Add 8 cups water, beans, peanuts, mushrooms and shrimp. Simmer 40 minutes.","Add the rice, taro and carrot. Simmer 40 minutes, stirring often.","Stir in the greens for the last 3 minutes. Season with salt and white pepper."]},
+ sv:{t:"Savory Laba congee with tofu & chestnut",zh:"素咸腊八粥",d:"The savory southern porridge, made vegan with tofu, chestnuts and plenty of mushrooms.",time:"Overnight soak + 1 h 20 min",yield:"Serves 5",
+  ing:["3/4 cup|short-grain rice|0","1/4 cup|red adzuki beans|1|small red beans","1/4 cup|raw peanuts|0","8 oz|firm tofu, cubed|0","8|dried shiitake mushrooms|1|8 oz fresh mushrooms","1 cup|roasted chestnuts|1|extra peanuts","1 cup|taro, diced|2|potato or sweet potato","1|carrot, diced|0","2 tbsp|soy sauce|0","2 handfuls|leafy greens|0","salt, white pepper|to taste|0"],
+  steps:["Soak beans and peanuts overnight. Soak the shiitake 30 minutes and keep the soaking water.|Mushroom water is a free, rich vegetarian stock.","Pan-fry tofu cubes until golden on two sides.|Browned tofu holds its shape in a long simmer.","Simmer beans and peanuts in 7 cups water plus the mushroom water for 40 minutes.","Add rice, mushrooms, chestnuts, taro and carrot. Simmer 40 minutes, stirring often.","Add tofu, soy sauce and greens. Cook 3 minutes and season."]}
+ }},
+{id:"chinese-new-year",en:"Chinese New Year",zh:"春节",py:"Chūnjié",
+ dates:["2026-02-17","2027-02-06","2028-01-26","2029-02-13"],
+ rule:"1st day of the 1st lunar month (a new moon between Jan 21 and Feb 20)",
+ short:"The biggest holiday of the year, built around the family reunion dinner.",
+ about:"Also called the Spring Festival. Families travel home for a big reunion dinner on New Year's Eve. Many dishes carry wishes through puns or shapes: in the north, dumplings look like old silver ingots, so they mean wealth. In the south, rice cakes (gao) sound like 'tall,' meaning a better year ahead.",
+ v:{
+ n:{t:"Pork & napa cabbage dumplings",zh:"猪肉白菜饺子",d:"The New Year's Eve dumpling. Families fold them together while chatting before midnight.",time:"1 h 45 min",yield:"About 40 dumplings",
+  ing:["2 cups|all-purpose flour|0","3/4 cup|cold water|0","1 lb|ground pork (not lean)|0","1/2 head|napa cabbage|1|green cabbage","3|scallions, minced|0","1 tbsp|ginger, grated|0","2 tbsp|soy sauce|0","1 tbsp|Shaoxing rice wine|2|dry sherry","1 tbsp|toasted sesame oil|1|neutral oil","1/2 tsp|white pepper|0","1 1/2 tsp|salt (half for the cabbage)|0","3 tbsp|Chinese black vinegar, for dipping|2|2 tbsp rice vinegar + 1 tbsp balsamic"],
+  steps:["Mix and knead the dough 5 minutes; rest 30 minutes covered.","Finely chop the cabbage, toss with 3/4 tsp salt, wait 10 minutes, squeeze out the water.|Otherwise the cabbage releases water inside the dumpling and makes it soggy.","Stir pork with soy sauce, wine, ginger, pepper and remaining salt in one direction, adding 3 tbsp water slowly, until sticky.|This makes the filling juicy and springy instead of crumbly.","Mix in cabbage, scallion and sesame oil.","Roll dough into 40 thin circles, fill each with 1 heaping tsp, fold into half-moons and pinch shut. For luck, some families hide a well-washed coin in one; warn your guests!","Boil, adding 1/2 cup cold water each time the pot returns to a boil, three times in all. Serve with vinegar."]},
+ nv:{t:"Egg, chive & glass noodle dumplings",zh:"韭菜鸡蛋粉丝饺子",d:"A favorite meatless filling in the north. Vegetarian (contains egg).",time:"1 h 30 min",yield:"About 36 dumplings",
+  ing:["2 cups|all-purpose flour|0","3/4 cup|cold water|0","4|eggs|0","1 bunch (6 oz)|Chinese garlic chives|2|2 bunches regular chives + 2 scallions","1 small bundle (1.5 oz)|glass noodles (mung bean vermicelli)|1|thin rice vermicelli","1 tbsp|toasted sesame oil|1|neutral oil","1 tsp|salt|0","1/2 tsp|white pepper|0","2 tbsp|neutral oil|0"],
+  steps:["Make and rest the dough.","Scramble the eggs in 2 tbsp oil into small, soft curds; cool.|Hot eggs would wilt the chives and make the filling wet.","Soak noodles in hot water 10 minutes, drain, chop short.|The noodles soak up extra moisture and give a nice chew.","Chop the chives, toss with sesame oil first, then mix with eggs, noodles, salt and pepper.|Coating the chives in oil before adding salt slows the salt from pulling water out of them.","Fill, fold and boil as for any dumpling."]},
+ s:{t:"Cantonese turnip cake",zh:"萝卜糕",d:"A savory steamed radish cake, sliced and pan-fried until crisp. A must-have New Year dish in Guangdong and Hong Kong.",time:"2 h + chilling",yield:"One 8-inch cake",
+  ing:["2 lb|daikon radish|1|Korean radish, or turnips (milder)","2 cups (250 g)|rice flour (not glutinous)|1|any white rice flour from the baking aisle","2|Chinese sausages (lap cheong)|2|4 strips bacon","6|dried shiitake mushrooms|1|6 fresh shiitake","2 tbsp|dried shrimp|2|leave out, add 1 tsp fish sauce","2|shallots, minced|0","1 tsp|salt|0","1 tsp|sugar|0","1/2 tsp|white pepper|0"],
+  steps:["Soak mushrooms and shrimp 30 minutes; dice them with the sausage.","Fry sausage, mushrooms, shrimp and shallots until fragrant; set aside.","Peel and coarsely grate the daikon. Simmer it in a covered pan with 1/2 cup mushroom water for 10 minutes until translucent.","Whisk rice flour with 1 cup water. Off the heat, stir it into the hot radish with seasonings and the fried mix until it forms a thick paste.|The hot radish partly cooks the flour, so the cake sets evenly in the steamer.","Spread into a greased 8-inch pan and steam over boiling water 50–60 minutes, until a chopstick comes out clean.","Cool completely, ideally overnight in the fridge.|It firms up as it cools. Cut warm, it falls apart.","Slice 1/2-inch thick and pan-fry until golden on both sides."]},
+ sv:{t:"Buddha's Delight",zh:"罗汉斋",d:"A vegan braise of many vegetables, traditionally eaten on the first day of the New Year when many families avoid meat.",time:"50 min",yield:"Serves 4",
+  ing:["6|dried shiitake mushrooms|1|6 fresh shiitake","1/4 cup|dried wood ear mushrooms|2|4 oz oyster mushrooms","1/4 head|napa cabbage|1|green cabbage","1|carrot, sliced|0","1 cup|snow peas|0","1 bundle|glass noodles|1|thin rice vermicelli","1 cup|fried tofu puffs|2|firm tofu, cubed and pan-fried","1 cube|fermented red bean curd (nam yu)|2|1 tbsp white miso + 1/2 tsp paprika","2 tbsp|soy sauce|0","1 tsp|sugar|0","1 tbsp|ginger, sliced|0","1 tsp|toasted sesame oil|1|leave out"],
+  steps:["Soak shiitake and wood ears 30 minutes; soak noodles 10 minutes.","Mash the red bean curd with soy sauce, sugar and 1/2 cup mushroom water.|This sauce gives the dish its rosy color and rich, cheesy depth.","Stir-fry ginger, mushrooms and carrot 2 minutes.","Add cabbage stems, tofu and the sauce; simmer covered 8 minutes.","Add cabbage leaves, snow peas and noodles. Cook 3 minutes until the noodles drink up the sauce. Finish with sesame oil."]}
+ }},
+{id:"lantern",en:"Lantern Festival",zh:"元宵节",py:"Yuánxiāo",
+ dates:["2026-03-03","2027-02-20","2028-02-09","2029-02-27"],
+ rule:"15th day of the 1st lunar month: the year's first full moon",
+ short:"Lanterns, riddles and sweet rice balls close out New Year.",
+ about:"The Lantern Festival ends the New Year season on the first full moon. People hang lanterns and solve riddles written on them. The food is glutinous rice balls, and the north and south make them in different ways: northerners ROLL a solid filling in dry flour like a snowball (yuanxiao), while southerners WRAP filling in dough like a dumpling (tangyuan).",
+ v:{
+ n:{t:"Black sesame yuanxiao (rolled)",zh:"黑芝麻元宵",d:"Filling cubes are dipped and rolled in rice flour layer by layer. Fun to make with friends.",time:"1 h 30 min",yield:"About 24",
+  ing:["1/2 cup|black sesame seeds|1|1/2 cup smooth peanut butter (makes a peanut filling)","1/3 cup|sugar|0","3 tbsp|lard|1|unsalted butter","2–3 cups|glutinous (sweet) rice flour, for rolling|1|mochiko sweet rice flour"],
+  steps:["Toast sesame in a dry pan until fragrant, cool, then grind with the sugar into a powder.","Mix in the soft lard to make a firm paste. Press into a 1/2-inch-thick square and freeze 30 minutes.|A frozen filling holds its shape during rolling.","Cut into 1/2-inch cubes.","Put rice flour in a wide bowl. Dip cubes briefly in water, drop into the flour and shake the bowl in circles until coated.|Each wet dip lets a new layer of flour stick on.","Repeat dipping and rolling 5–6 times until the balls are about 1 inch across.","Boil gently. Once floating, simmer 5 more minutes. Serve with some of the cooking water."]},
+ nv:{t:"Peanut & sesame yuanxiao",zh:"花生芝麻元宵",d:"The rolled northern method with a vegan peanut filling.",time:"1 h 30 min",yield:"About 24",
+  ing:["1/2 cup|roasted peanuts|0","2 tbsp|sesame seeds|0","1/3 cup|sugar|0","3 tbsp|coconut oil, solid|0","2–3 cups|glutinous (sweet) rice flour|1|mochiko sweet rice flour"],
+  steps:["Grind peanuts, toasted sesame and sugar to a coarse powder.","Mix with coconut oil, press flat and freeze 30 minutes.|Coconut oil is solid when cold, so it plays the same role as lard.","Cut into small cubes.","Dip in water, roll in flour; repeat 5–6 times until about 1 inch.","Boil gently; simmer 5 minutes after they float."]},
+ s:{t:"Savory pork tangyuan in broth",zh:"鲜肉汤圆",d:"Wrapped rice balls with a juicy pork filling, served in light broth. Popular around Shanghai and Zhejiang.",time:"1 h",yield:"About 20",
+  ing:["2 cups|glutinous (sweet) rice flour|1|mochiko sweet rice flour","about 3/4 cup|warm water|0","8 oz|ground pork|0","1|scallion, minced|0","1 tsp|ginger, grated|0","1 tbsp|soy sauce|0","1/2 tsp|salt, white pepper|0","4 cups|chicken stock|0","2|baby bok choy|1|spinach"],
+  steps:["Mix pork with soy, ginger, scallion, salt, pepper and 2 tbsp water; stir until sticky. Chill 20 minutes.|Cold filling is firmer and easier to wrap.","Knead flour and warm water to a soft dough.","Pinch off a walnut-sized piece, press into a cup shape, add 1 tsp filling, close it and roll smooth.","Boil in water; once floating, cook 4 minutes more.|The meat filling needs a little longer than a sweet one.","Serve in hot stock with blanched greens."]},
+ sv:{t:"Osmanthus tangyuan in sweet rice wine",zh:"桂花酒酿小圆子",d:"Tiny plain rice balls in a lightly fermented, floral soup. Vegan.",time:"30 min",yield:"Serves 4",
+  ing:["1 cup|glutinous (sweet) rice flour|1|mochiko sweet rice flour","about 1/2 cup|warm water|0","1 cup|sweet fermented rice (jiuniang)|2|leave out and add 1 tbsp more sugar + a squeeze of lemon","1 tsp|dried osmanthus flowers|2|a strip of orange zest","2 tbsp|sugar|0","1 tbsp|goji berries|1|dried cranberries","4 cups|water|0"],
+  steps:["Knead flour and water into a soft dough; roll into pea-sized balls.|Tiny balls cook in a minute and need no filling.","Bring 4 cups water and the sugar to a boil; add the balls.","When they float, add the fermented rice and goji; heat 1 minute only.|Boiling the fermented rice too long cooks off its gentle wine aroma.","Turn off the heat and sprinkle osmanthus on top."]}
+ }},
+{id:"qingming",en:"Qingming Festival",zh:"清明节",py:"Qīngmíng",
+ dates:["2026-04-05","2027-04-05","2028-04-04","2029-04-04"],
+ rule:"Follows the sun: around April 4–5",
+ short:"Tomb-sweeping day, spring outings, cold food and green rice cakes.",
+ about:"Qingming means 'clear and bright.' Families visit and clean their ancestors' graves, then often enjoy a spring walk. It is tied to the older Cold Food Festival, when people did not light fires and ate cold dishes, a habit that lives on in the north. In the south, the signature food is qingtuan: rice dumplings dyed green with fresh spring greens.",
+ v:{
+ n:{t:"Sesame cold noodles with chicken",zh:"鸡丝凉面",d:"In the spirit of the Cold Food tradition: chilled noodles with shredded chicken and a nutty sesame sauce.",time:"40 min",yield:"Serves 3",
+  ing:["10 oz|fresh or dried wheat noodles|1|linguine or spaghetti","1|chicken breast|0","1|cucumber, cut into matchsticks|0","3 tbsp|Chinese sesame paste|2|tahini + 1 tsp toasted sesame oil","2 tbsp|soy sauce|0","1 tbsp|Chinese black vinegar|2|1/2 tbsp rice vinegar + 1/2 tbsp balsamic","1 tsp|sugar|0","2 cloves|garlic, minced|0","1–2 tsp|chili oil|1|red pepper flakes stirred into 1 tbsp hot oil","1 tsp|toasted sesame oil|1|leave out"],
+  steps:["Poach the chicken in simmering water 15 minutes; cool and pull into shreds.|Gentle poaching keeps the breast moist for serving cold.","Cook noodles, rinse under cold water, toss with sesame oil.|Rinsing removes surface starch so noodles do not clump when cold.","Whisk sesame paste with 3 tbsp warm water until smooth, then add soy, vinegar, sugar and garlic.|Sesame paste seizes if liquids go in all at once; water first makes it creamy.","Top noodles with chicken and cucumber, pour on sauce and chili oil, and toss at the table."]},
+ nv:{t:"Sesame cold noodles with tofu",zh:"豆干凉面",d:"The same chilled noodles, vegan, with savory pressed tofu and bean sprouts.",time:"30 min",yield:"Serves 3",
+  ing:["10 oz|wheat noodles (egg-free)|1|linguine or spaghetti","6 oz|pressed / baked tofu|1|firm tofu, sliced and pan-fried with 1 tbsp soy","1 cup|mung bean sprouts|1|shredded cabbage","1|cucumber, matchsticks|0","3 tbsp|Chinese sesame paste|2|tahini + 1 tsp toasted sesame oil","2 tbsp|soy sauce|0","1 tbsp|Chinese black vinegar|2|1/2 tbsp rice vinegar + 1/2 tbsp balsamic","1 tsp|sugar|0","2 cloves|garlic, minced|0","1–2 tsp|chili oil|1|red pepper flakes in hot oil"],
+  steps:["Cook and cold-rinse the noodles; toss with a little oil.","Blanch sprouts 30 seconds, then cool in cold water.|A quick blanch removes the raw beany taste but keeps the crunch.","Slice the tofu into thin strips.","Make the sauce as in the chicken version and toss everything together."]},
+ s:{t:"Savory qingtuan with pork & bamboo",zh:"咸青团",d:"Green rice dumplings with a savory filling, common in Zhejiang. Sweet ones are on the vegetarian tab.",time:"1 h 30 min",yield:"About 12",
+  ing:["2 cups|glutinous (sweet) rice flour|1|mochiko sweet rice flour","2 tbsp|rice flour (not glutinous)|1|cornstarch","4 oz|fresh mugwort leaves|2|4 oz spinach (gives color, not the herbal flavor)","6 oz|ground pork|0","1/2 cup|canned bamboo shoots, diced|1|diced water chestnuts or jicama","1/3 cup|pickled mustard greens|2|sauerkraut, rinsed and squeezed","1|piece pressed tofu, diced|1|firm tofu","1 tbsp|soy sauce|0","1 tbsp|neutral oil|0"],
+  steps:["Stir-fry pork, bamboo, pickled greens and tofu with soy sauce until dry; cool.|A dry filling will not make the thin skin soggy.","Blanch the greens 30 seconds, then blend with 2/3 cup of their cooking water.","Knead the hot green purée into both flours plus the oil until smooth.|Hot liquid partly cooks the flour, which makes the dough easier to shape.","Wrap 1 tbsp filling in a walnut-sized piece of dough and roll smooth.","Steam on oiled parchment for 12 minutes. Brush with oil as soon as they come out.|The oil keeps the skin glossy and stops it from drying."]},
+ sv:{t:"Sweet red bean qingtuan",zh:"豆沙青团",d:"The best-known qingtuan: bright green, soft and chewy, with sweet red bean paste. Vegan.",time:"1 h",yield:"About 12",
+  ing:["2 cups|glutinous (sweet) rice flour|1|mochiko sweet rice flour","2 tbsp|rice flour|1|cornstarch","4 oz|fresh mugwort leaves|2|4 oz spinach","1 1/4 cups|sweet red bean paste|1|1 can adzuki beans, mashed with 1/3 cup sugar and cooked until thick","1 tbsp|neutral oil|0","1 tbsp|sugar|0"],
+  steps:["Roll the red bean paste into 12 balls and chill.|Cold paste is firm and wraps cleanly.","Blanch and blend the greens with 2/3 cup hot cooking water.","Knead into the flours with oil and sugar.","Wrap each bean ball in dough, roll smooth.","Steam 12 minutes; brush with oil."]}
+ }},
+{id:"dragon-boat",en:"Dragon Boat Festival",zh:"端午节",py:"Duānwǔ",
+ dates:["2026-06-19","2027-06-09","2028-05-28","2029-06-16"],
+ rule:"5th day of the 5th lunar month",
+ short:"Boat races and zongzi: sticky rice wrapped in bamboo leaves.",
+ about:"The festival honors Qu Yuan, an ancient poet. Legend says people paddled out to save him and threw rice into the river. Today there are dragon boat races and zongzi, pyramid-shaped parcels of sticky rice wrapped in leaves. There is a friendly national debate: northerners mostly make sweet zongzi, southerners mostly savory.",
+ v:{
+ n:{t:"Red date zongzi",zh:"红枣粽子",d:"The classic northern zongzi: plain sticky rice with sweet dates, dipped in sugar to eat.",time:"Overnight soak + 3 h",yield:"About 12",note:"Northern zongzi are traditionally sweet and meat-free, so both northern tabs are vegetarian.",
+  ing:["3 cups|glutinous (sweet) rice|2|Thai sticky rice; arborio works but is less chewy","24|dried bamboo leaves|2|dried corn husks (Latin aisle)","24|dried jujubes / red dates|2|Medjool dates, halved","kitchen string|for tying|0","sugar|for dipping|0"],
+  steps:["Soak the rice at least 4 hours or overnight.|Soaked rice cooks through evenly inside the tight wrapping.","Soak the leaves in hot water 30 minutes, then wipe clean.|Dry leaves crack when folded.","Overlap 2 leaves, fold into a cone, add rice and 2 dates, top with rice.","Fold the leaf over the top to close, then tie firmly with string.","Cover with water in a big pot and simmer 2 1/2–3 hours, topping up with boiling water.|Packed rice needs a long time for heat to reach the center."]},
+ nv:{t:"Red bean zongzi",zh:"豆沙粽",d:"Another sweet northern favorite with a red bean center. Vegan.",time:"Overnight soak + 3 h",yield:"About 12",
+  ing:["3 cups|glutinous (sweet) rice|2|Thai sticky rice","24|dried bamboo leaves|2|dried corn husks","1 cup|sweet red bean paste|1|1 can adzuki beans mashed with 1/3 cup sugar","kitchen string|for tying|0"],
+  steps:["Soak rice overnight and leaves for 30 minutes.","Fold a cone, add rice, a log of bean paste, more rice.|Rice must fully surround the paste so it does not leak out.","Close and tie tightly.","Simmer submerged 2 1/2–3 hours."]},
+ s:{t:"Cantonese pork & salted egg zongzi",zh:"咸蛋黄肉粽",d:"Rich and savory, with five-spice pork belly, a salted egg yolk and creamy mung beans.",time:"Overnight soak + 4 h",yield:"About 10",
+  ing:["3 cups|glutinous (sweet) rice|2|Thai sticky rice","1 cup|peeled split mung beans|2|yellow split peas","1 lb|pork belly, in 10 chunks|0","10|salted duck egg yolks|2|leave out","5|dried shiitake mushrooms|1|fresh shiitake","2 tbsp|soy sauce|0","1 tbsp|Shaoxing rice wine|2|dry sherry","1 tsp|five-spice powder|1|1/2 tsp cinnamon + 1/2 tsp ground fennel","1 tsp|salt|0","20|dried bamboo leaves|2|dried corn husks","kitchen string|for tying|0"],
+  steps:["Marinate pork in soy, wine and five-spice overnight; soak rice and mung beans separately.|Overnight marinating seasons the meat all the way through.","Drain the rice and season it with salt.","Layer in a leaf cone: rice, mung beans, pork, yolk, mushroom, mung beans, rice.","Close, tie, and simmer submerged for 3 1/2–4 hours.|The pork belly needs this long to turn tender and melt into the rice."]},
+ sv:{t:"Mushroom, chestnut & peanut zongzi",zh:"香菇栗子素粽",d:"A savory southern zongzi without meat. Vegan.",time:"Overnight soak + 3 h",yield:"About 10",
+  ing:["3 cups|glutinous (sweet) rice|2|Thai sticky rice","8|dried shiitake mushrooms|1|8 fresh shiitake","1 cup|roasted chestnuts|1|extra peanuts","1/2 cup|raw peanuts, soaked|0","2 tbsp|soy sauce|0","1 tsp|five-spice powder|1|1/2 tsp cinnamon + 1/2 tsp ground fennel","1 tbsp|neutral oil|0","20|dried bamboo leaves|2|dried corn husks","kitchen string|for tying|0"],
+  steps:["Soak rice and peanuts overnight; soak mushrooms 30 minutes.","Stir-fry mushrooms and chestnuts with soy and five-spice.","Toss the drained rice with oil, a splash of soy and the mushroom liquid.|Seasoning the rice itself keeps every bite savory, not just the center.","Fill cones with rice, filling and peanuts; tie and simmer 3 hours."]}
+ }},
+{id:"mid-autumn",en:"Mid-Autumn Festival",zh:"中秋节",py:"Zhōngqiū",
+ dates:["2026-09-25","2027-09-15","2028-10-03","2029-09-22"],
+ rule:"15th day of the 8th lunar month: the harvest full moon",
+ short:"Moon-gazing, family time, and round mooncakes for reunion.",
+ about:"The brightest full moon of the year. Families eat together and look at the moon, which stands for being whole and together. Mooncakes are given as gifts. Northern mooncakes are often packed with nuts; Cantonese ones have a soft, glossy crust and smooth fillings, sometimes with a salted egg yolk 'moon' inside.",
+ v:{
+ n:{t:"Five-nut mooncakes",zh:"五仁月饼",d:"A crunchy nut-and-seed filling in a thin crust. A Beijing-area favorite.",time:"3 h + 1 day resting",yield:"8 large mooncakes",
+  ing:["1 1/3 cups|all-purpose flour|0","1/2 cup|golden syrup|1|light corn syrup","3 tbsp|neutral oil|0","1/2 tsp|lye water (kansui)|2|1/2 tsp 'baked baking soda' (bake baking soda 1 h at 250°F)","1/2 cup|walnuts|0","1/3 cup|almonds|0","1/4 cup|pumpkin seeds|0","1/4 cup|sesame seeds|0","1/4 cup|sunflower seeds|0","2 tbsp|candied orange peel|1|orange zest + 1 tbsp honey","1/3 cup|sugar|0","1/3 cup|glutinous rice flour, toasted|1|all-purpose flour, toasted","3 tbsp|lard|1|unsalted butter","1|egg yolk for glazing|0","mooncake mold|optional|2|shape by hand and press a pattern with a fork"],
+  steps:["Mix syrup, oil and lye water, stir in flour, knead briefly. Rest 2 hours covered.|Lye water makes the crust tender and golden brown.","Toast and chop the nuts and seeds; toast the flour in a dry pan until light beige.|The cooked flour binds the nuts and keeps the filling from tasting raw.","Mix nuts, peel, sugar, toasted flour, lard and 3 tbsp water into a filling that holds when squeezed. Make 8 balls.","Flatten 8 dough pieces, wrap each filling ball, press into a mold or hand-shape.","Bake at 400°F for 5 minutes, brush with egg yolk thinned with water, bake 12 minutes more.|Glazing after a short first bake keeps the pattern sharp.","Store in an airtight box 1–2 days before eating.|The crust softens and turns glossy as oil moves from the filling. This is called 'returning oil.'"]},
+ nv:{t:"Five-nut mooncakes (vegan)",zh:"素五仁月饼",d:"The northern nut mooncake without lard or egg.",time:"3 h + 1 day resting",yield:"8 large mooncakes",
+  ing:["1 1/3 cups|all-purpose flour|0","1/2 cup|golden syrup|1|light corn syrup","3 tbsp|neutral oil|0","1/2 tsp|lye water (kansui)|2|1/2 tsp baked baking soda","1 1/2 cups|mixed walnuts, almonds and seeds|0","2 tbsp|candied orange peel|1|orange zest + 1 tbsp maple syrup","1/3 cup|sugar|0","1/3 cup|toasted glutinous rice flour|1|toasted all-purpose flour","3 tbsp|coconut oil|0","1 tbsp|soy milk + 1 tsp syrup for glazing|0"],
+  steps:["Make and rest the dough as in the classic version.","Make the filling with coconut oil instead of lard.|Coconut oil is solid at room temperature, so it binds the same way.","Wrap, shape and bake 5 minutes at 400°F.","Brush with the soy-milk mix and bake 12 more minutes.|Soy milk and sugar brown like an egg wash.","Rest 1–2 days in a sealed box."]},
+ s:{t:"Cantonese red bean & egg yolk mooncakes",zh:"豆沙蛋黄月饼",d:"Glossy brown crust, smooth red bean paste, and a salted yolk that looks like the full moon when cut.",time:"3 h + 1 day resting",yield:"8 large mooncakes",
+  ing:["1 1/3 cups|all-purpose flour|0","1/2 cup|golden syrup|1|light corn syrup","3 tbsp|peanut or neutral oil|0","1/2 tsp|lye water (kansui)|2|1/2 tsp baked baking soda","2 cups|sweet red bean paste|1|2 cans adzuki beans cooked down with 2/3 cup sugar and 3 tbsp oil","8|salted duck egg yolks|2|leave out (use more bean paste)","1 tbsp|Shaoxing wine|2|vodka or dry sherry","1|egg yolk for glazing|0","mooncake mold|optional|2|hand-shape and press with a fork"],
+  steps:["Make and rest the dough 2 hours.","Brush the salted yolks with wine and bake 8 minutes at 350°F.|This removes any fishy smell and firms the yolks.","Wrap each yolk in bean paste to make 8 balls.","Wrap in dough (thin, about 1:3 dough to filling), then press in the mold.","Bake 5 minutes at 400°F, glaze, bake 12 minutes more.","Rest 1–2 days for the crust to soften and shine."]},
+ sv:{t:"Snow skin mooncakes",zh:"冰皮月饼",d:"No-bake, chewy, served chilled. A modern Hong Kong style. Vegan.",time:"1 h + chilling",yield:"8 small mooncakes",
+  ing:["1/3 cup|glutinous rice flour|1|mochiko sweet rice flour","1/3 cup|rice flour|1|white rice flour","3 tbsp|wheat starch or cornstarch|0","1/3 cup|powdered sugar|0","3/4 cup|plant milk|0","2 tbsp|coconut oil|0","1 cup|sweet red bean paste|1|canned adzuki beans mashed with sugar","2 tbsp|cooked glutinous flour for dusting|1|toast 2 tbsp sweet rice flour in a dry pan","mooncake mold|optional|2|a small cup or cookie cutter"],
+  steps:["Whisk flours, starch, sugar and milk smooth; stir in coconut oil.","Steam in a shallow dish 20 minutes, stirring once halfway.|The skin must be fully cooked here since it is never baked.","Knead the warm dough with gloves until smooth and stretchy; chill 30 minutes.","Divide dough and filling into 8 each. Wrap, dust with cooked flour, and press in the mold.","Chill at least 1 hour; eat within 2 days."]}
+ }},
+{id:"double-ninth",en:"Double Ninth Festival",zh:"重阳节",py:"Chóngyáng",
+ dates:["2026-10-18","2027-10-08","2028-10-26","2029-10-16"],
+ rule:"9th day of the 9th lunar month",
+ short:"Climbing hills, chrysanthemums, and honoring elders.",
+ about:"Nine is a lucky, strong number in Chinese thought, and today it appears twice. People climb hills, admire chrysanthemums, and it is now also Seniors' Day, a time to visit grandparents. The signature food is 'chongyang gao,' a steamed cake; 'gao' sounds like 'high,' matching the climbing. In the north, lamb is popular because 'yang' (sheep) sounds like the 'yang' in the festival's name. Around Shanghai, autumn crabs are at their best.",
+ v:{
+ n:{t:"Lamb noodle soup",zh:"羊肉面",d:"A rich, clear lamb soup over hand-pulled-style wheat noodles. The festival name and 'sheep' sound alike.",time:"2 h",yield:"Serves 4",
+  ing:["1 1/2 lb|bone-in lamb shoulder or shank|1|beef chuck or shank","1 lb|fresh wheat noodles|1|dried linguine","1 small|daikon radish, chunks|1|turnips","4 slices|ginger|0","3|scallions|0","2|star anise|1|a small piece of cinnamon stick","1 tsp|Sichuan peppercorns|2|1/2 tsp black peppercorns","1 1/2 tsp|salt, white pepper|0","1 handful|cilantro|0"],
+  steps:["Cover lamb with cold water, bring to a boil 3 minutes, drain and rinse.|This removes blood and scum, which keeps the soup clear and less gamey.","Put the lamb back with 10 cups water, ginger, scallions and spices. Simmer covered 1 1/2 hours.","Add radish for the last 30 minutes.","Remove meat, slice it, and season the soup with salt and white pepper.","Cook noodles separately, put them in bowls, add meat and radish, ladle soup over, top with cilantro."]},
+ nv:{t:"Steamed date flower cake",zh:"重阳花糕",d:"A soft, layered steamed wheat cake with dates and nuts. Vegan.",time:"2 h 30 min (mostly rising)",yield:"One 8-inch cake",
+  ing:["3 cups|all-purpose flour|0","1 tsp|instant yeast|0","1 cup|warm water|0","3 tbsp|sugar|0","15|dried jujubes, pitted|2|Medjool dates","1/3 cup|raisins|0","1/3 cup|walnuts, chopped|0","a few|goji berries for the top|1|dried cranberries"],
+  steps:["Mix flour, yeast, sugar and warm water into a soft dough; rise 1 hour until doubled.","Divide into 3. Roll each into an 8-inch round.","Stack: dough, dates and raisins, dough, walnuts and dates, dough. Decorate the top.|Layering is the 'flower' design; each layer means one step higher.","Let rise 20 minutes, then steam over boiling water 30 minutes.","Turn off the heat and wait 5 minutes before lifting the lid.|A sudden temperature drop can make steamed bread collapse."]},
+ s:{t:"Steamed crab with ginger vinegar",zh:"清蒸大闸蟹",d:"Autumn is crab season around Shanghai and Suzhou. Simple steaming lets the sweet crab shine.",time:"35 min",yield:"Serves 2–4",
+  ing:["4|live hairy crabs|2|blue crabs or 1 Dungeness crab from the seafood counter","4 slices|ginger, plus 2 tbsp minced|0","2 tbsp|Shaoxing rice wine|2|dry sherry","1/4 cup|Chinese black vinegar|2|3 tbsp rice vinegar + 1 tbsp balsamic","1 tsp|sugar|0","1 tsp|chrysanthemum tea, to drink (optional)|2|any mild herbal tea"],
+  steps:["Scrub crabs well with a brush under running water.","Put them belly-up on a plate with ginger slices; splash with wine.|Belly-up keeps the rich roe and juices inside the shell.","Steam over high heat 15 minutes (20 for Dungeness).","Mix minced ginger, vinegar and sugar for dipping.|Ginger is said to balance the 'cold' nature of crab in Chinese food tradition.","Serve hot with the dip and warm tea."]},
+ sv:{t:"Osmanthus sticky rice cake",zh:"桂花重阳糕",d:"The southern chongyang gao: a soft, layered steamed rice cake. Vegan.",time:"1 h",yield:"One 8-inch cake",
+  ing:["1 1/2 cups|glutinous rice flour|1|mochiko sweet rice flour","1/2 cup|rice flour|1|white rice flour","1/3 cup|sugar|0","about 1 cup|water|0","2/3 cup|sweet red bean paste|1|canned adzuki beans mashed with sugar","1 tsp|dried osmanthus flowers|2|1 tsp orange zest","2 tbsp|goji berries and raisins|1|dried cranberries"],
+  steps:["Mix flours and sugar, then rub in water a little at a time until it looks like damp sand.|A crumbly, sandy mix steams into a light cake instead of a dense lump.","Sift half into an oiled 8-inch pan, spread the bean paste over, then sift the rest on top.","Smooth gently without pressing; sprinkle osmanthus and fruit.","Steam over high heat 30 minutes. Cool slightly and cut into diamonds."]}
+ }}
+];
+const VER=[["n","North"],["s","South"],["nv","North · vegetarian"],["sv","South · vegetarian"]];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+/* ---------- storage (safe) ---------- */
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+function upcoming(){
+  const t=today();
+  return F.map(f=>{const d=f.dates.map(parse).find(x=>x>=t)||parse(f.dates[f.dates.length-1]);return{f,d,days:Math.round((d-t)/864e5)}}).sort((a,b)=>a.d-b.d);
+}
+const away=n=>n===0?"Today!":n===1?"Tomorrow":n<45?`in ${n} days`:`in about ${Math.round(n/30.4)} months`;
+const fmt=d=>`${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+const app=document.getElementById("app");
+
+function home(){
+  const u=upcoming(),nx=u[0];
+  app.innerHTML=`<header class="top band"><div class="wrap">
+  <div class="brand"><div><h1>Festival Kitchen</h1><p>Cook your way through the Chinese year. No background needed: every festival comes with a short story and four recipes, northern and southern, each with a vegetarian version.</p></div></div>
+  <div class="hero">
+    <a class="page" href="#${nx.f.id}" aria-label="Next festival: ${esc(nx.f.en)}">
+      <span class="ribbon">Up next · ${away(nx.days)}</span>
+      <div class="day">${nx.d.getDate()}</div>
+      <div class="mon">${MON[nx.d.getMonth()]} ${nx.d.getFullYear()}</div>
+      <div class="nm"><h2>${esc(nx.f.en)}</h2><span class="zh">${nx.f.zh}</span></div>
+      <div class="cd">${esc(nx.f.short)}</div>
+      <span class="go">Start cooking →</span>
+    </a>
+    <div class="heroText"><h2>Why do the dates move?</h2>
+      <p>Most of these holidays follow the Chinese lunar calendar, where each month starts at a new moon. So Chinese New Year can land anywhere from late January to mid-February. Below, festivals are listed in the order they will happen next.</p>
+      <div class="legend"><span>North: wheat, dumplings, noodles</span><span>South: rice, sticky rice, steamed cakes</span></div>
+    </div>
+  </div></div></header>
+  <main class="band"><div class="wrap sect"><h2>The year ahead</h2><p class="sm">Counting from today, ${fmt(today())}.</p>
+  <div class="list">${u.map((x,i)=>`<a class="row${i?"":" next"}" href="#${x.f.id}">
+    <div class="dt"><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]} ${x.d.getFullYear()}</small></div>
+    <div><h3>${esc(x.f.en)}<span class="zh">${x.f.zh}</span>${i?"":'<span class="tag">Next</span>'}</h3><p>${esc(x.f.short)}</p></div>
+    <div class="away">${away(x.days)}</div></a>`).join("")}</div></div></main>`;
+  document.title="Festival Kitchen";window.scrollTo(0,0);
+}
+
+let cur={f:null,v:"n"};
+function festival(f){
+  const u=upcoming().find(x=>x.f===f);
+  cur={f,v:st.get("fk-ver-"+f.id,"n")};
+  app.innerHTML=`<header class="top band"><div class="wrap">
+    <a class="back" href="#">← All festivals</a>
+    <div class="fhead"><div><h1>${esc(f.en)}</h1><p><b>${f.py}</b> · next on <b>${fmt(u.d)}</b> (${away(u.days)})</p><p>${esc(f.about)}</p>
+    <div class="facts"><span>${esc(f.rule)}</span></div></div><div class="big zh" aria-hidden="true">${f.zh}</div></div>
+  </div></header>
+  <main class="band"><div class="wrap">
+    <div class="tabs" role="tablist">${VER.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${k===cur.v}" data-v="${k}">${l}</button>`).join("")}</div>
+    <div id="rec"></div></div></main>`;
+  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cur.v=b.dataset.v;st.set("fk-ver-"+f.id,cur.v);app.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));recipe()});
+  document.title=f.en+" · Festival Kitchen";window.scrollTo(0,0);
+  recipe();
+}
+
+function recipe(){
+  const f=cur.f,r=f.v[cur.v],key=`fk-chk-${f.id}-${cur.v}`;
+  const zip=st.get("fk-zip",""),bk=st.get("fk-backup",false);
+  const ing=r.ing.map((s,i)=>{const[q,n,t,b]=s.split("|");return{i,q,n,t:+t,b}});
+  let got=st.get(key,[]);
+  const el=document.getElementById("rec");
+  const mapQ=q=>`https://www.google.com/maps/search/${encodeURIComponent(q+" near "+zip)}`;
+  const shown=x=>(bk&&x.t===2&&x.b)?x.b:x.n;
+  el.innerHTML=`<div class="recipe">
+  <div>
+    <div class="rtitle"><h2>${esc(r.t)}</h2><div class="zh">${r.zh}</div><p>${esc(r.d)}</p>
+    <div class="meta"><span>⏱ ${esc(r.time)}</span><span>🍽 ${esc(r.yield)}</span></div>
+    ${r.note?`<div class="note">${esc(r.note)}</div>`:""}</div>
+    <div class="box" style="margin-top:20px">
+      <h3>Shopping near you</h3>
+      <p class="sm">Enter your ZIP code to get quick links to stores near you. Labels show where each item is usually found in the US.</p>
+      <form class="zip" id="zipf"><label class="sm" for="zipi" style="width:100%">ZIP code</label><input id="zipi" inputmode="numeric" maxlength="5" placeholder="e.g. 13902" value="${esc(zip)}"><button class="btn">Save</button></form>
+      <div id="ziperr" class="sm" role="alert"></div>
+      ${zip?`<div class="links"><a href="${mapQ("Asian grocery store")}" target="_blank" rel="noopener">Asian groceries near ${esc(zip)} ↗</a><a href="${mapQ("supermarket")}" target="_blank" rel="noopener">Supermarkets near ${esc(zip)} ↗</a></div>`:""}
+      <label class="switch"><input type="checkbox" id="bkt" ${bk?"checked":""}><span><b>No Asian grocery nearby?</b> Swap in backup ingredients you can find at a regular supermarket.</span></label>
+      <div class="legend" style="margin:0">${TIER.map((t,i)=>`<span class="av av${i}" style="margin:0 10px 0 0">● ${t}</span>`).join("")}</div>
+    </div>
+  </div>
+  <div>
+    <div class="box">
+      <h3>Ingredients</h3>
+      <p class="sm" id="pc"></p><div class="prog"><i id="pb"></i></div>
+      <ul class="ing">${ing.map(x=>{const sw=bk&&x.t===2&&x.b;return`<li class="${got.includes(x.i)?"got":""}" data-i="${x.i}">
+        <label><input type="checkbox" ${got.includes(x.i)?"checked":""} aria-label="I have ${esc(shown(x))}"><span class="nmx"><span class="q">${esc(x.q)}</span> ${esc(shown(x))}
+        ${sw?'<span class="swapped">· backup</span>':`<span class="av av${x.t}">● ${TIER[x.t]}</span>`}</span></label>
+        ${x.t>0&&x.b&&!sw?`<div class="bk">Backup: <b>${esc(x.b)}</b>${zip?` · <a href="${mapQ(x.n)}" target="_blank" rel="noopener">find ${esc(x.n.split(",")[0])} near ${esc(zip)} ↗</a>`:""}</div>`:""}
+        ${sw?`<div class="bk">Instead of: ${esc(x.n)}</div>`:""}</li>`}).join("")}</ul>
+      <div class="links" style="margin-top:14px"><button class="btn" id="cp">Copy shopping list</button><button class="btn ghost" id="clr">Clear checks</button></div>
+      <div id="cpo"></div>
+    </div>
+    <div class="box" style="margin-top:20px"><h3>Steps</h3>
+      <ol class="steps">${r.steps.map(s=>{const[a,w]=s.split("|");return`<li>${esc(a)}${w?`<span class="why">${esc(w)}</span>`:""}</li>`}).join("")}</ol>
+      ${r.tip?`<div class="note">${esc(r.tip)}</div>`:""}
+    </div>
+  </div></div>`;
+  const prog=()=>{document.getElementById("pc").textContent=`${got.length} of ${ing.length} already in your kitchen. Check off what you have; the rest becomes your shopping list.`;document.getElementById("pb").style.width=(got.length/ing.length*100)+"%"};
+  prog();
+  el.querySelectorAll("ul.ing li").forEach(li=>{const cb=li.querySelector("input");cb.onchange=()=>{const i=+li.dataset.i;got=cb.checked?[...new Set([...got,i])]:got.filter(x=>x!==i);li.classList.toggle("got",cb.checked);st.set(key,got);prog()}});
+  document.getElementById("zipf").onsubmit=e=>{e.preventDefault();const v=document.getElementById("zipi").value.trim();
+    if(v&&!/^\d{5}$/.test(v)){document.getElementById("ziperr").textContent="Please enter a 5-digit US ZIP code.";return}
+    st.set("fk-zip",v);recipe()};
+  document.getElementById("bkt").onchange=e=>{st.set("fk-backup",e.target.checked);recipe()};
+  document.getElementById("clr").onclick=()=>{got=[];st.set(key,got);recipe()};
+  document.getElementById("cp").onclick=async()=>{
+    const need=ing.filter(x=>!got.includes(x.i));
+    const txt=`${f.en}: ${r.t}\n`+(need.length?need.map(x=>`- ${x.q} ${shown(x)}${x.t===2&&!bk&&x.b?` (backup: ${x.b})`:""}`).join("\n"):"You have everything!");
+    const o=document.getElementById("cpo");
+    try{await navigator.clipboard.writeText(txt);o.innerHTML='<p class="sm">Copied to your clipboard.</p>'}
+    catch(e){o.innerHTML='<p class="sm">Copy was blocked here, so select the text below and copy it.</p><textarea readonly></textarea>';o.querySelector("textarea").value=txt;o.querySelector("textarea").select()}
+  };
+}
+
+function route(){const id=location.hash.slice(1);const f=F.find(x=>x.id===id);f?festival(f):home()}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
