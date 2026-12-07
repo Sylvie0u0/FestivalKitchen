@@ -139,6 +139,15 @@ textarea{width:100%;min-height:140px;font:15px/1.5 Figtree,sans-serif;border-rad
 .cmi{margin-top:26px}.cmi summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .cmi ul{margin:6px 0 0;padding-left:20px}
 .wl{font-size:13px;color:var(--mute);text-align:center;padding-bottom:4px}
+.langbtn{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid #fff8;background:#ffffff26;color:#fff;font-weight:700;cursor:pointer;flex:none}
+.langbtn:hover{background:#ffffff40}
+.alt{font-size:.6em;font-weight:600;opacity:.8;margin-left:8px;font-family:Figtree,system-ui,sans-serif}
+.rtitle .alt{font-size:18px;color:var(--mute);margin-left:0}
+.fhead .big.alt{font-size:clamp(28px,4vw,44px);font-family:"DM Serif Display",serif;color:#ffd8c2;opacity:1}
+.page .nm .alt{font-size:18px;color:#6e5a55}
+:root:lang(zh) h1,:root:lang(zh) h2,:root:lang(zh) h3,:root:lang(zh) .cmh b,:root:lang(zh) .page .day,:root:lang(zh) .dt b{font-family:"Noto Serif SC","DM Serif Display",serif;font-weight:900}
+:root:lang(zh) .page .day,:root:lang(zh) .dt b{font-family:"DM Serif Display",serif;font-weight:400}
+:root:lang(zh) ol.steps .why::before,:root:lang(zh) .cmw::before{content:"原因："}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:860px){.hero,.recipe{grid-template-columns:minmax(0,1fr)}.fhead{grid-template-columns:minmax(0,1fr)}.fhead .big{display:none}}
 @media(max-width:600px){.story{grid-template-columns:minmax(0,1fr)}.story .seal{display:none}.row{grid-template-columns:70px minmax(0,1fr)}.away{grid-column:2;text-align:left}.dt b{font-size:32px}.page{transform:none}}
@@ -147,7 +156,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </head>
 <body>
 <div id="app"><header class="top band"><div class="wrap"><h1>Festival Kitchen</h1><p>Loading the calendar…</p></div></header></div>
-<footer class="band"><div class="wrap">Festival dates follow the Chinese lunar calendar (Winter Solstice and Qingming follow the sun), so they move each year. Store availability labels describe what is typical in US grocery stores; this site cannot see any store's real shelves, so call ahead or use the search links for a specific item.</div></footer>
+<footer class="band"><div class="wrap" id="foot">Festival dates follow the Chinese lunar calendar (Winter Solstice and Qingming follow the sun), so they move each year. Store availability labels describe what is typical in US grocery stores; this site cannot see any store's real shelves, so call ahead or use the search links for a specific item.</div></footer>
 <script>
 {
 /* ---------- tiers ---------- */
@@ -193,11 +202,11 @@ const F=[
   ing:["3/4 cup|short-grain rice|0","1/4 cup|red adzuki beans|1|small red beans","1/4 cup|raw peanuts|0","8 oz|firm tofu, cubed|0","8|dried shiitake mushrooms|1|8 oz fresh mushrooms","1 cup|roasted chestnuts|1|extra peanuts","1 cup|taro, diced|2|potato or sweet potato","1|carrot, diced|0","2 tbsp|soy sauce|0","2 handfuls|leafy greens|0","salt, white pepper|to taste|0"],
   steps:["Soak beans and peanuts overnight. Soak the shiitake 30 minutes and keep the soaking water.|Mushroom water is a free, rich vegetarian stock.","Pan-fry tofu cubes until golden on two sides.|Browned tofu holds its shape in a long simmer.","Simmer beans and peanuts in 7 cups water plus the mushroom water for 40 minutes.","Add rice, mushrooms, chestnuts, taro and carrot. Simmer 40 minutes, stirring often.","Add tofu, soy sauce and greens. Cook 3 minutes and season."]}
  }},
-{id:"chinese-new-year",en:"Chinese New Year",zh:"春节",py:"Chūnjié",
+{id:"chinese-new-year",en:"Spring Festival",zh:"春节",py:"Chūnjié",
  dates:["2026-02-17","2027-02-06","2028-01-26","2029-02-13"],
  rule:"1st day of the 1st lunar month (a new moon between Jan 21 and Feb 20)",
  short:"The biggest holiday of the year, built around the family reunion dinner.",
- about:"Also called the Spring Festival. Families travel home for a big reunion dinner on New Year's Eve. Many dishes carry wishes through puns or shapes: in the north, dumplings look like old silver ingots, so they mean wealth. In the south, rice cakes (gao) sound like 'tall,' meaning a better year ahead.",
+ about:"Also known as Chinese New Year or Lunar New Year. Families travel home for a big reunion dinner on New Year's Eve. Many dishes carry wishes through puns or shapes: in the north, dumplings look like old silver ingots, so they mean wealth. In the south, rice cakes (gao) sound like 'tall,' meaning a better year ahead.",
  v:{
  n:{t:"Pork & napa cabbage dumplings",zh:"猪肉白菜饺子",d:"The New Year's Eve dumpling. Families fold them together while chatting before midnight.",time:"1 h 45 min",yield:"About 40 dumplings",
   ing:["2 cups|all-purpose flour|0","3/4 cup|cold water|0","1 lb|ground pork (not lean)|0","1/2 head|napa cabbage|1|green cabbage","3|scallions, minced|0","1 tbsp|ginger, grated|0","2 tbsp|soy sauce|0","1 tbsp|Shaoxing rice wine|2|dry sherry","1 tbsp|toasted sesame oil|1|neutral oil","1/2 tsp|white pepper|0","1 1/2 tsp|salt (half for the cabbage)|0","3 tbsp|Chinese black vinegar, for dipping|2|2 tbsp rice vinegar + 1 tbsp balsamic"],
@@ -332,6 +341,163 @@ const STORY={
  "mid-autumn":["Chang'e, who lives on the moon","The archer Hou Yi was given a potion of immortality. While he was away, a thief tried to steal it, so his wife Chang'e drank it herself to keep it safe. She floated up and up until she reached the moon, where she still lives with a jade rabbit. Hou Yi laid out her favorite foods under the full moon, and families have looked up at it together ever since."],
  "double-ninth":["Climbing high to escape disaster","A young man named Huan Jing studied with a wise teacher, who warned him that disaster would strike his home on the 9th day of the 9th month. He told his family to climb a hill, wear sprigs of a fragrant plant called zhuyu, and drink chrysanthemum wine. That evening they came home safe. Climbing high on this day became a tradition, and it is why the festival food is a 'gao' (cake), which sounds like 'high.'"]
 };
+/* ---------- Chinese (中文) content ---------- */
+const ZH={
+"winter-solstice":{
+ short:"一年中最长的一夜，一家人围坐吃一顿暖和的冬至饭。",
+ about:"冬至是一年中黑夜最长的一天，从这天起白天开始变长，所以古人把它看作冬天的转折点，民间还有“冬至大如年”的说法。北方人冬至吃饺子，俗话说“冬至不端饺子碗，冻掉耳朵没人管”；南方人讲究一家团聚，常吃汤圆，圆圆的形状象征团圆。",
+ rule:"按太阳计算：一年中白天最短的一天",
+ story:["救冻耳的医生","相传东汉名医张仲景告老还乡时正值寒冬，看到乡亲们的耳朵都冻烂了。他把羊肉、辣椒和驱寒的药材煮好，用面皮包成耳朵的形状，放在热汤里分给大家。乡亲们的耳朵渐渐好了，从此每到冬至，人们都会包这种“娇耳”，也就是后来的饺子。"],
+ v:{
+ n:{d:"热腾腾的水饺，羊肉馅多汁、微微带点香料味。羊肉是北方冬天最经典的暖身肉类。",time:"1 小时 45 分钟",yield:"约 40 个",
+  ing:["2 杯|中筋面粉|0","3/4 杯|冷水|0","1 磅|羊肉馅|1|牛肉馅或猪肉馅","2 根|胡萝卜，擦成细丝|0","1 个小的|洋葱，切碎|0","1 汤匙|姜末|0","2 汤匙|生抽|0","1 汤匙|绍兴黄酒|2|干雪莉酒（dry sherry）","1/2 茶匙|花椒粉|2|1/2 茶匙黑胡椒粉 + 一小撮香菜籽粉","2 汤匙|植物油|0","1 茶匙|香油|1|可以不放","1 茶匙|盐|0","3 汤匙|陈醋（蘸料）|2|2 汤匙米醋 + 1 汤匙意大利香醋（balsamic）"],
+  steps:["面粉和水用筷子搅成絮状，揉 5 分钟成光滑面团，盖好醒 30 分钟。|醒面让面筋放松，擀的时候不会回缩，能擀得更薄。","羊肉馅里加生抽、黄酒、姜末、花椒粉和盐，朝一个方向用力搅拌，同时分几次加入 3 汤匙水，搅到肉馅发黏上劲。|朝一个方向搅能形成有黏性的蛋白质网，把水锁住，煮好后就是饺子里的汤汁。","拌入胡萝卜丝、洋葱碎、植物油和香油。|先用油包住胡萝卜，它就不容易出水，馅不会变稀。","面团搓成长条，切成 40 个剂子，用手掌压扁，再擀成直径约 3 英寸、中间厚边缘薄的圆皮。|边缘薄一些，捏合的地方才不会有一坨厚面。","每张皮放 1 小勺馅，对折成半月形，把边捏紧。包好的饺子放在撒了面粉的盘子上。","烧一大锅开水，下饺子后轻轻推动防止粘底。水再开时加 1/2 杯冷水，这样重复三次；饺子鼓起来、浮在水面就熟了。|加冷水让水温降下来，馅有时间熟透，饺子皮又不会先煮破。","趁热蘸陈醋吃，喜欢的话可以加点蒜末和辣椒油。"],
+  tip:"时间不够？用超市买的圆形饺子皮（国际食品区或亚洲超市都有），可以省掉第 1 步和第 4 步。"},
+ nv:{d:"纯素饺子，用煎的方式做成锅贴，底部金黄酥脆。",time:"1 小时 30 分钟",yield:"约 36 个",
+  ing:["2 杯|中筋面粉|0","3/4 杯|热水|0","8 盎司|老豆腐|0","6 朵|干香菇|1|6 盎司新鲜褐菇（cremini），切碎","半棵|大白菜|1|圆白菜","1 根|胡萝卜，擦丝|0","2 根|葱，切碎|0","1 汤匙|姜末|0","2 汤匙|生抽|0","1 汤匙|香油|1|多放一点植物油","1/2 茶匙|白胡椒粉|0","1 茶匙|盐（一半用来腌白菜）|0","3 汤匙|煎锅贴用的植物油|0"],
+  steps:["和普通饺子一样和面：搅匀、揉 5 分钟、盖好醒 30 分钟。|用热水和的面更软，适合煎锅贴。","干香菇用温水泡 30 分钟，挤干后切丁。|干香菇比新鲜香菇香得多，素馅没有肉，就靠它提味。","白菜切碎，拌 1/2 茶匙盐，等 10 分钟后用手挤掉水分。|盐会把白菜里的水分逼出来；不挤的话馅会很湿，饺子容易破。","豆腐用厨房纸压干、捏碎，和香菇、白菜、胡萝卜、葱、姜、生抽、香油、白胡椒和剩下的盐拌匀。","和肉馅饺子一样擀皮、包馅。","不粘锅里放油烧热，锅贴平底朝下码好，煎 2 分钟到底部金黄。倒入 1/3 杯水，盖上盖子焖 6 分钟。打开盖子，继续煎到底部重新变脆。|先煎、再焖、再煎，底部酥脆，上面也熟透了。"]},
+ s:{d:"在广东，冬至“做冬”是件大事，腊味正是这个季节的主角。这个做法用普通的厚底锅就能做出带锅巴的煲仔饭。",time:"1 小时（其中 30 分钟是泡米）",yield:"3 人份",
+  ing:["1 1/2 杯|泰国香米|0","1 3/4 杯|水|0","2 根|广式腊肠|2|4 盎司烟熏香肠（kielbasa）+ 1 茶匙蜂蜜","4 朵|干香菇|1|4 朵新鲜香菇","2 棵|小棠菜（baby bok choy）|1|一把菠菜","1 个|鸡蛋（可选）|0","2 汤匙|生抽|0","1 汤匙|老抽|2|再加 1 汤匙生抽 + 1/2 茶匙糖蜜（molasses）","1 茶匙|糖|0","2 汤匙|植物油|0"],
+  steps:["米淘洗 3 遍，用量好的水泡 30 分钟；香菇另外泡。|泡过的米熟得快又均匀，锅底结出锅巴的时候，上面的米还不会干。","厚底锅刷 1 汤匙油，倒入米和泡米水，大火烧开后盖盖，转小火煮 10 分钟。","把切片的腊肠和香菇铺在米饭上（想加蛋就在这时打进去），盖上盖子再煮 8 分钟。|蒸的时候腊肠的油会渗进米饭里。","沿锅边淋一圈 1 汤匙油，转中火烧 2–3 分钟，听到噼啪声就好了。|这一步就是做出锅巴的关键。","同时把青菜焯水 1 分钟；生抽、老抽、糖和 2 汤匙水一起加热成酱汁。","放上青菜、淋上酱汁，上桌再拌匀，记得把锅底的锅巴铲起来。"]},
+ sv:{d:"小小的糯米圆子泡在暖身的姜糖水里，圆形象征团圆。纯素。",time:"40 分钟",yield:"4 人份",
+  ing:["1 杯|糯米粉|1|日式糯米粉 mochiko","约 1/2 杯|温水|0","1 茶匙|甜菜汁或一滴红色食用色素|0","3 英寸|生姜，切片|0","1/3 杯|红糖（片糖）|2|深色红糖（dark brown sugar）","4 杯|煮糖水用的水|0","4 颗|红枣（可选）|2|几颗葡萄干"],
+  steps:["姜片、红糖、红枣和 4 杯水一起小火煮 15 分钟。|多煮一会儿才能把姜的辣味煮出来，这碗糖水“暖身”的效果就靠它。","糯米粉里一点点加温水，揉成像软黏土一样、不粘手的面团。|糯米粉没有面筋，揉到光滑就行，不用担心揉过头。","面团分成两半，其中一半揉入红色。","搓成弹珠大小的小圆子。","另起一锅清水煮圆子，浮起来后再煮 1 分钟。|分开煮，糖水不会被淀粉弄浑。","把圆子捞进碗里，浇上热姜糖水。"]}
+ }},
+"laba":{
+ short:"一锅五谷杂粮粥，开启过年的倒计时。",
+ about:"腊八是农历十二月初八。它源自佛教传统：寺庙在这天煮粥，纪念佛陀悟道。现在它是一个温馨的日常节日，也意味着过年的准备正式开始了，所谓“过了腊八就是年”。北方人还会在这天用醋泡腊八蒜，留到过年吃饺子。",
+ rule:"农历十二月初八",
+ story:["一碗粥与觉悟","传说释迦牟尼成佛之前长期苦修，饿得几乎走不动路。一位牧羊女送给他一碗米粥，他恢复了体力，在十二月初八这天悟道成佛。后来寺庙每年这天都煮粥分给穷人，慢慢地全国百姓也开始一起喝腊八粥。"],
+ v:{
+ n:{d:"用米、豆子和干果熬成的浓稠甜粥。“八”只是表示“很多”，家里有什么就放什么。",time:"提前一晚泡豆 + 1 小时 45 分钟",yield:"6 人份",note:"这道北方经典本身就是纯素的。",
+  ing:["1/3 杯|糯米|2|意大利 arborio 米","1/4 杯|圆粒米（short-grain rice）|0","1/4 杯|红豆|1|小粒红豆（small red beans）","1/4 杯|绿豆|1|绿扁豆（green lentils）","1/4 杯|小米|1|钢切燕麦（steel-cut oats）","2 汤匙|生花生|0","8 颗|红枣|2|4 颗椰枣（Medjool dates），切碎","12 颗|干莲子|2|8 颗熟栗子，切半","2 汤匙|枸杞|1|蔓越莓干","3 汤匙|冰糖|2|红糖","9 杯|水|0"],
+  steps:["红豆、绿豆、花生和莲子提前泡一晚。|豆子比米难煮烂得多，提前泡可以让它们和米差不多时间煮好。","泡好的豆子、花生和莲子加 9 杯水，小火煮 40 分钟。","加入两种米和小米，再煮 45 分钟，期间常搅拌，越到后面越要勤搅。|糯米会释放黏稠的淀粉，让粥变稠，但也很容易粘锅底。","最后 15 分钟放红枣，最后 5 分钟放枸杞。|枸杞煮久了会烂，还会发苦。","按口味加糖。太稠的话加点热水。"]},
+ nv:{d:"蒜瓣泡在醋里，慢慢变成翡翠般的绿色。腊八泡上，过年配饺子吃。纯素。",time:"10 分钟 + 等 2–3 周",yield:"1 罐",note:"北方的腊八粥本身已经是素的，所以这里介绍另一个北方腊八传统。",
+  ing:["1 磅|去皮蒜瓣|0","1 1/2 杯|米醋|1|白葡萄酒醋（white wine vinegar）","2 汤匙|糖（可选）|0","1 个|干净、无水的玻璃罐|0"],
+  steps:["切掉蒜瓣底部的硬根，确保蒜完全干燥。|蒜上有水的话容易发霉。","把蒜装进罐子，糖溶进醋里，倒进去没过蒜。","盖紧放在阴凉避光的地方，10 天后看看。|变绿是大蒜里的含硫物质和醋酸反应的结果，安全无害，是正常现象。","蒜瓣均匀变绿就可以吃了（大约 2–3 周）。配饺子吃，泡蒜的醋也能直接当蘸料。"]},
+ s:{d:"在南方一些地方，腊八粥是咸的：米和豆子和猪肉、香菇、根茎类蔬菜一起熬。",time:"提前一晚泡豆 + 1 小时 30 分钟",yield:"5 人份",
+  ing:["3/4 杯|圆粒米|0","1/4 杯|红豆|1|小粒红豆","1/4 杯|生花生|0","6 盎司|猪梅肉（pork shoulder），切丁|0","5 朵|干香菇|1|5 朵新鲜香菇","1 杯|芋头，切丁|2|土豆或红薯","1 根|胡萝卜，切丁|0","2 汤匙|虾米（可选）|2|不放，或加 1 茶匙鱼露","1 英寸|姜，切片|0","2 把|绿叶菜|0","1 1/2 茶匙|盐，白胡椒适量|0","8 杯|水|0"],
+  steps:["豆子和花生提前泡一晚；香菇和虾米煮之前泡 30 分钟。","锅里放少许油，把猪肉和姜片煎香。|先把肉煎上色，整锅粥都会更香。","加 8 杯水、豆子、花生、香菇和虾米，小火煮 40 分钟。","加入米、芋头和胡萝卜，再煮 40 分钟，常搅拌。","最后 3 分钟放青菜，用盐和白胡椒调味。"]},
+ sv:{d:"南方咸腊八粥的纯素版，用豆腐、栗子和很多香菇做。",time:"提前一晚泡豆 + 1 小时 20 分钟",yield:"5 人份",
+  ing:["3/4 杯|圆粒米|0","1/4 杯|红豆|1|小粒红豆","1/4 杯|生花生|0","8 盎司|老豆腐，切块|0","8 朵|干香菇|1|8 盎司新鲜蘑菇","1 杯|熟栗子|1|多放些花生","1 杯|芋头，切丁|2|土豆或红薯","1 根|胡萝卜，切丁|0","2 汤匙|生抽|0","2 把|绿叶菜|0","适量|盐、白胡椒|0"],
+  steps:["豆子和花生提前泡一晚。香菇泡 30 分钟，泡香菇的水留着。|香菇水就是现成的素高汤。","豆腐块煎到两面金黄。|煎过的豆腐久煮也不容易散。","豆子和花生加 7 杯水和香菇水，小火煮 40 分钟。","加入米、香菇、栗子、芋头和胡萝卜，再煮 40 分钟，常搅拌。","放入豆腐、生抽和青菜，煮 3 分钟后调味。"]}
+ }},
+"chinese-new-year":{
+ short:"一年中最重要的节日，核心是除夕那顿团圆饭。",
+ about:"春节也叫农历新年。除夕这天，家人从各地赶回家吃团圆饭。很多年菜都借谐音或形状表达祝福：北方的饺子形似元宝，寓意招财；南方的年糕和各种“糕”谐音“高”，寓意步步高升。",
+ rule:"农历正月初一（1 月 21 日到 2 月 20 日之间的一个新月）",
+ story:["怕红色的年兽","传说有一只叫“年”的怪兽，每到除夕就出来吃庄稼、吓唬村民。有一年，一位老人留在村里，在门上贴红纸、点起火堆、燃放噼啪作响的竹子，年兽吓得落荒而逃。从此家家户户过年都贴红、放鞭炮，“过年”这个词，说的就是度过年兽这一关。"],
+ v:{
+ n:{d:"除夕夜的饺子。一家人边聊天边包，等着过零点。",time:"1 小时 45 分钟",yield:"约 40 个",
+  ing:["2 杯|中筋面粉|0","3/4 杯|冷水|0","1 磅|猪肉馅（带点肥的）|0","半棵|大白菜|1|圆白菜","3 根|葱，切碎|0","1 汤匙|姜末|0","2 汤匙|生抽|0","1 汤匙|绍兴黄酒|2|干雪莉酒（dry sherry）","1 汤匙|香油|1|植物油","1/2 茶匙|白胡椒粉|0","1 1/2 茶匙|盐（一半用来腌白菜）|0","3 汤匙|陈醋（蘸料）|2|2 汤匙米醋 + 1 汤匙意大利香醋（balsamic）"],
+  steps:["和面，揉 5 分钟，盖好醒 30 分钟。","白菜剁碎，拌 3/4 茶匙盐，等 10 分钟后挤掉水分。|不然白菜会在饺子里出水，馅变湿，皮也容易破。","猪肉馅加生抽、黄酒、姜末、白胡椒和剩下的盐，朝一个方向搅拌，慢慢加入 3 汤匙水，搅到发黏。|这样馅会多汁有弹性，不会松散。","拌入白菜、葱花和香油。","把面擀成 40 张薄皮，每张包 1 小勺馅，对折捏紧成半月形。讨个好彩头的话，有的人家会在其中一个饺子里包一枚洗干净的硬币，记得提醒客人！","煮饺子，每次水开就加 1/2 杯冷水，一共三次。蘸醋吃。"]},
+ nv:{d:"北方最受欢迎的素馅之一。素食（含鸡蛋）。",time:"1 小时 30 分钟",yield:"约 36 个",
+  ing:["2 杯|中筋面粉|0","3/4 杯|冷水|0","4 个|鸡蛋|0","1 把（6 盎司）|韭菜|2|2 把细香葱（chives）+ 2 根葱","1 小把（1.5 盎司）|粉丝（绿豆粉丝）|1|细米粉","1 汤匙|香油|1|植物油","1 茶匙|盐|0","1/2 茶匙|白胡椒粉|0","2 汤匙|植物油|0"],
+  steps:["和面、醒面。","用 2 汤匙油把鸡蛋炒成小块嫩蛋，放凉。|热鸡蛋会把韭菜烫蔫，馅也会出水。","粉丝用热水泡 10 分钟，沥干切短。|粉丝能吸掉多余的水分，口感也更有嚼劲。","韭菜切碎，先拌香油，再和鸡蛋、粉丝、盐、白胡椒拌匀。|先用油裹住韭菜，加盐后就没那么快出水。","像普通饺子一样包好、煮熟。"]},
+ s:{d:"咸香的蒸萝卜糕，切片后煎到外皮酥脆。广东和香港过年必备。",time:"2 小时 + 冷藏",yield:"一个 8 英寸的糕",
+  ing:["2 磅|白萝卜|1|韩国萝卜，或芜菁（turnip，味道更淡）","2 杯（250 克）|粘米粉（不是糯米粉）|1|烘焙区的白米粉（rice flour）","2 根|广式腊肠|2|4 片培根","6 朵|干香菇|1|6 朵新鲜香菇","2 汤匙|虾米|2|不放，加 1 茶匙鱼露","2 个|红葱头，切碎|0","1 茶匙|盐|0","1 茶匙|糖|0","1/2 茶匙|白胡椒粉|0"],
+  steps:["香菇和虾米泡 30 分钟，和腊肠一起切丁。","把腊肠、香菇、虾米和红葱头炒香，盛出备用。","萝卜去皮擦粗丝，加 1/2 杯泡香菇的水，盖上盖子煮 10 分钟到半透明。","粘米粉加 1 杯水搅匀。关火后倒进热萝卜丝里，加入调味料和炒好的配料，拌成浓稠的糊。|热萝卜会把米粉烫到半熟，这样蒸的时候糕体凝固得更均匀。","倒进抹了油的 8 英寸模具，开水上锅蒸 50–60 分钟，用筷子插进去拔出来不粘就好了。","完全放凉，最好冷藏一晚。|萝卜糕放凉后才会变硬，趁热切会散掉。","切成 1/2 英寸厚的片，两面煎至金黄。"]},
+ sv:{d:"多种蔬菜一起焖的纯素菜。传统上大年初一很多人家吃素，就吃这道菜。",time:"50 分钟",yield:"4 人份",
+  ing:["6 朵|干香菇|1|6 朵新鲜香菇","1/4 杯|干木耳|2|4 盎司平菇（oyster mushrooms）","1/4 棵|大白菜|1|圆白菜","1 根|胡萝卜，切片|0","1 杯|荷兰豆|0","1 把|粉丝|1|细米粉","1 杯|油豆腐|2|老豆腐切块后煎一下","1 块|红腐乳|2|1 汤匙白味噌 + 1/2 茶匙红椒粉（paprika）","2 汤匙|生抽|0","1 茶匙|糖|0","1 汤匙|姜片|0","1 茶匙|香油|1|可以不放"],
+  steps:["香菇和木耳泡 30 分钟；粉丝泡 10 分钟。","红腐乳加生抽、糖和 1/2 杯泡香菇的水压碎拌匀。|这份酱汁让整道菜颜色红润，味道浓郁，有点像奶酪的鲜香。","姜片、香菇和胡萝卜下锅炒 2 分钟。","加入白菜梗、油豆腐和酱汁，盖上盖子焖 8 分钟。","放入白菜叶、荷兰豆和粉丝，煮 3 分钟让粉丝吸饱汤汁，淋上香油。"]}
+ }},
+"lantern":{
+ short:"赏花灯、猜灯谜、吃元宵，过年的最后一个高潮。",
+ about:"元宵节在正月十五，是新年的第一个满月，也标志着过年正式结束。人们挂花灯、猜写在灯上的谜语。这天吃糯米圆子，南北做法不一样：北方是把硬馅放在干粉里“滚”出来，叫元宵；南方是用糯米面团把馅“包”起来，叫汤圆。",
+ rule:"农历正月十五：一年中的第一个满月",
+ story:["假装着火的小城","有个传说讲，玉帝心爱的神鸟被人间的村民误杀，他大怒，打算在正月十五的夜里放火烧掉那座城。一位好心的仙女偷偷告诉了大家。那天晚上，家家户户挂起红灯笼、放烟花，从天上看，整座城就像已经烧起来了。玉帝被骗了过去，小城得救了，从此每年这一夜都要点灯。"],
+ v:{
+ n:{d:"把馅料块蘸水、在糯米粉里一层层滚大，很适合和朋友一起做。",time:"1 小时 30 分钟",yield:"约 24 个",
+  ing:["1/2 杯|黑芝麻|1|1/2 杯顺滑花生酱（做成花生馅）","1/3 杯|糖|0","3 汤匙|猪油|1|无盐黄油","2–3 杯|糯米粉（滚元宵用）|1|日式糯米粉 mochiko"],
+  steps:["黑芝麻用干锅炒香，放凉后和糖一起磨成粉。","拌入软化的猪油，做成硬一点的馅，压成 1/2 英寸厚的方块，冷冻 30 分钟。|冻硬的馅滚的时候不会变形。","切成 1/2 英寸见方的小块。","糯米粉倒进宽口盆。馅块在水里蘸一下，放进粉里，转圈摇晃盆子，让它裹满粉。|每蘸一次水，就能多粘上一层粉。","重复蘸水、滚粉 5–6 次，直到元宵直径约 1 英寸。","小火煮，浮起来后再煮 5 分钟。连汤一起盛出来吃。"]},
+ nv:{d:"北方滚元宵的做法，用纯素的花生馅。",time:"1 小时 30 分钟",yield:"约 24 个",
+  ing:["1/2 杯|熟花生|0","2 汤匙|芝麻|0","1/3 杯|糖|0","3 汤匙|凝固的椰子油|0","2–3 杯|糯米粉|1|日式糯米粉 mochiko"],
+  steps:["花生、炒香的芝麻和糖一起磨成粗粉。","拌入椰子油，压平后冷冻 30 分钟。|椰子油遇冷会凝固，作用和猪油一样。","切成小方块。","蘸水、滚粉，重复 5–6 次，滚到约 1 英寸大。","小火煮，浮起后再煮 5 分钟。"]},
+ s:{d:"包着多汁猪肉馅的汤圆，配清汤吃。在上海和浙江一带很受欢迎。",time:"1 小时",yield:"约 20 个",
+  ing:["2 杯|糯米粉|1|日式糯米粉 mochiko","约 3/4 杯|温水|0","8 盎司|猪肉馅|0","1 根|葱，切碎|0","1 茶匙|姜末|0","1 汤匙|生抽|0","1/2 茶匙|盐、白胡椒|0","4 杯|鸡汤|0","2 棵|小棠菜|1|菠菜"],
+  steps:["猪肉馅加生抽、姜末、葱花、盐、白胡椒和 2 汤匙水，搅到发黏，冷藏 20 分钟。|冷的馅更硬，更好包。","糯米粉加温水揉成软面团。","揪一块核桃大小的面团，捏成小碗状，放 1 茶匙馅，收口后搓圆。","下水煮，浮起来后再煮 4 分钟。|肉馅比甜馅需要多煮一会儿。","盛进热鸡汤里，配上焯好的青菜。"]},
+ sv:{d:"小小的白圆子泡在微微发酵、带花香的甜汤里。纯素。",time:"30 分钟",yield:"4 人份",
+  ing:["1 杯|糯米粉|1|日式糯米粉 mochiko","约 1/2 杯|温水|0","1 杯|酒酿|2|不放，多加 1 汤匙糖 + 挤一点柠檬汁","1 茶匙|干桂花|2|一条橙子皮","2 汤匙|糖|0","1 汤匙|枸杞|1|蔓越莓干","4 杯|水|0"],
+  steps:["糯米粉加水揉成软面团，搓成豌豆大小的小圆子。|圆子很小，一分钟就熟，也不用包馅。","4 杯水加糖烧开，下圆子。","圆子浮起后加入酒酿和枸杞，只煮 1 分钟。|酒酿煮久了，淡淡的酒香就跑掉了。","关火，撒上桂花。"]}
+ }},
+"qingming":{
+ short:"扫墓、踏青、吃冷食和青团的日子。",
+ about:"清明的意思是“清朗明亮”。这天家人去给祖先扫墓，之后常常顺便去郊外踏青。它和更古老的寒食节连在一起：寒食那天不生火，只吃冷食，北方至今还保留着这个习惯。南方清明的代表食物是青团，用春天新鲜的野菜汁把糯米染成绿色。",
+ rule:"按太阳计算：大约在 4 月 4–5 日",
+ story:["忠臣与不生火的一天","两千六百多年前，忠臣介子推在晋国公子重耳流亡最艰难的时候一路相随，保住了他的性命。重耳后来当上国君，介子推却不要任何赏赐，带着母亲隐居山中。国君放火烧山想逼他出来，介子推始终没有出来，最后被发现在一棵柳树下离世。国君悲痛万分，下令这一天全国禁止生火，人们只吃冷食，这一天后来成了清明的一部分。"],
+ v:{
+ n:{d:"延续寒食的传统：冰凉的面条配鸡丝和香浓的芝麻酱。",time:"40 分钟",yield:"3 人份",
+  ing:["10 盎司|鲜面条或干面条|1|意大利扁面（linguine）或意面","1 块|鸡胸肉|0","1 根|黄瓜，切丝|0","3 汤匙|芝麻酱|2|中东芝麻酱（tahini）+ 1 茶匙香油","2 汤匙|生抽|0","1 汤匙|陈醋|2|1/2 汤匙米醋 + 1/2 汤匙意大利香醋","1 茶匙|糖|0","2 瓣|蒜，切末|0","1–2 茶匙|辣椒油|1|1 汤匙热油泼在辣椒片上","1 茶匙|香油|1|可以不放"],
+  steps:["鸡胸肉放进微微冒泡的水里煮 15 分钟，放凉后撕成丝。|小火慢煮，鸡胸肉放凉吃也不会柴。","面条煮好后过冷水，拌一点香油。|过冷水能冲掉表面的淀粉，面条凉了也不会坨。","芝麻酱先加 3 汤匙温水搅开，再加生抽、醋、糖和蒜末。|芝麻酱一下子加太多液体会结块，先用水慢慢澥开才会顺滑。","面条上放鸡丝和黄瓜丝，浇上酱汁和辣椒油，上桌拌匀。"]},
+ nv:{d:"同样的凉面，做成纯素版，配香干和豆芽。",time:"30 分钟",yield:"3 人份",
+  ing:["10 盎司|面条（不含鸡蛋）|1|意大利扁面或意面","6 盎司|香干|1|老豆腐切片，加 1 汤匙生抽煎香","1 杯|绿豆芽|1|圆白菜丝","1 根|黄瓜，切丝|0","3 汤匙|芝麻酱|2|tahini + 1 茶匙香油","2 汤匙|生抽|0","1 汤匙|陈醋|2|1/2 汤匙米醋 + 1/2 汤匙意大利香醋","1 茶匙|糖|0","2 瓣|蒜，切末|0","1–2 茶匙|辣椒油|1|热油泼在辣椒片上"],
+  steps:["面条煮好过冷水，拌一点油。","豆芽焯水 30 秒，再泡冷水。|快速焯一下能去掉生豆腥味，又保留脆感。","香干切细条。","按鸡丝凉面的方法调好酱汁，全部拌匀。"]},
+ s:{d:"包着咸馅的绿色糯米团子，在浙江很常见。甜的在素食那一栏。",time:"1 小时 30 分钟",yield:"约 12 个",
+  ing:["2 杯|糯米粉|1|日式糯米粉 mochiko","2 汤匙|粘米粉|1|玉米淀粉","4 盎司|新鲜艾草|2|4 盎司菠菜（只有颜色，没有艾草的清香）","6 盎司|猪肉馅|0","1/2 杯|罐头笋，切丁|1|马蹄或豆薯（jicama）切丁","1/3 杯|雪菜|2|酸菜（sauerkraut），冲洗后挤干","1 块|香干，切丁|1|老豆腐","1 汤匙|生抽|0","1 汤匙|植物油|0"],
+  steps:["把猪肉、笋丁、雪菜和豆干加生抽炒到收干，放凉。|馅料干一些，薄薄的皮才不会被泡软。","艾草焯水 30 秒，加 2/3 杯焯菜的热水一起打成汁。","趁热把绿色菜汁揉进两种粉里，加油揉到光滑。|热的液体会把粉烫到半熟，面团更好捏。","取核桃大小的面团，包 1 汤匙馅，搓圆。","垫上抹油的烘焙纸蒸 12 分钟，出锅马上刷一层油。|刷油让青团表面油亮，也不容易变干。"]},
+ sv:{d:"最有名的青团：碧绿、软糯，包着甜甜的红豆沙。纯素。",time:"1 小时",yield:"约 12 个",
+  ing:["2 杯|糯米粉|1|日式糯米粉 mochiko","2 汤匙|粘米粉|1|玉米淀粉","4 盎司|新鲜艾草|2|4 盎司菠菜","1 1/4 杯|红豆沙|1|1 罐红豆，压碎后加 1/3 杯糖炒到浓稠","1 汤匙|植物油|0","1 汤匙|糖|0"],
+  steps:["红豆沙搓成 12 个小球，冷藏。|冷的豆沙更硬，包的时候更干净利落。","艾草焯水，加 2/3 杯热的焯菜水打成汁。","把菜汁揉进粉里，加油和糖。","用面团把豆沙球包起来，搓圆。","蒸 12 分钟，刷油。"]}
+ }},
+"dragon-boat":{
+ short:"赛龙舟，吃粽子：用粽叶包起来的糯米。",
+ about:"端午节是为了纪念古代诗人屈原。传说人们划船去救他，还往江里投米。如今这天有龙舟比赛，还要吃粽子，就是用叶子包成三角形的糯米。南北之间一直有个有趣的“甜咸之争”：北方人大多吃甜粽，南方人大多吃咸粽。",
+ rule:"农历五月初五",
+ story:["诗人与江水","屈原是一位深爱国家的诗人和大臣，却被流放。听说国都陷落后，他投身汨罗江。百姓纷纷划船去找他，还往江里投米，希望鱼儿吃米，不要伤害他的身体。那些船后来成了龙舟比赛，那些米就成了粽子。"],
+ v:{
+ n:{d:"经典的北方粽子：白糯米配甜红枣，蘸糖吃。",time:"提前一晚泡米 + 3 小时",yield:"约 12 个",note:"北方粽子传统上是甜的、不放肉，所以北方两栏都是素的。",
+  ing:["3 杯|糯米|2|泰国糯米（Thai sticky rice）；arborio 米也行，但没那么糯","24 片|干粽叶|2|干玉米皮（超市拉丁食品区）","24 颗|红枣|2|椰枣（Medjool dates），切半","厨房棉绳|绑粽子用|0","糖|蘸着吃|0"],
+  steps:["糯米至少泡 4 小时，最好泡一晚。|泡透的米在包紧的粽叶里也能熟得均匀。","粽叶用热水泡 30 分钟，擦干净。|干粽叶一折就裂。","两片粽叶叠在一起折成漏斗状，放米和 2 颗红枣，再盖一层米。","把粽叶折过来盖住顶部，用棉绳绑紧。","大锅加水没过粽子，小火煮 2 1/2–3 小时，水少了就补开水。|米压得很实，热量要很久才能传到中心。"]},
+ nv:{d:"另一种北方甜粽，中间是红豆沙。纯素。",time:"提前一晚泡米 + 3 小时",yield:"约 12 个",
+  ing:["3 杯|糯米|2|泰国糯米","24 片|干粽叶|2|干玉米皮","1 杯|红豆沙|1|1 罐红豆压碎，加 1/3 杯糖","厨房棉绳|绑粽子用|0"],
+  steps:["糯米泡一晚，粽叶泡 30 分钟。","折成漏斗，放米、一条豆沙，再放米。|豆沙要被米完全包住，煮的时候才不会漏出来。","包好绑紧。","水没过粽子，小火煮 2 1/2–3 小时。"]},
+ s:{d:"浓郁咸香，有五香五花肉、咸蛋黄和绵密的绿豆。",time:"提前一晚泡米 + 4 小时",yield:"约 10 个",
+  ing:["3 杯|糯米|2|泰国糯米","1 杯|去皮绿豆|2|黄豌豆瓣（yellow split peas）","1 磅|五花肉，切成 10 块|0","10 个|咸鸭蛋黄|2|不放","5 朵|干香菇|1|新鲜香菇","2 汤匙|生抽|0","1 汤匙|绍兴黄酒|2|干雪莉酒","1 茶匙|五香粉|1|1/2 茶匙肉桂粉 + 1/2 茶匙小茴香粉","1 茶匙|盐|0","20 片|干粽叶|2|干玉米皮","厨房棉绳|绑粽子用|0"],
+  steps:["五花肉用生抽、黄酒和五香粉腌一晚；糯米和绿豆分别浸泡。|腌一整晚，肉才能入味到里面。","沥干糯米，用盐拌匀。","在粽叶漏斗里依次放：糯米、绿豆、五花肉、蛋黄、香菇、绿豆、糯米。","包好绑紧，水没过粽子，小火煮 3 1/2–4 小时。|五花肉要煮这么久才会软烂，油脂融进米里。"]},
+ sv:{d:"不放肉的南方咸粽。纯素。",time:"提前一晚泡米 + 3 小时",yield:"约 10 个",
+  ing:["3 杯|糯米|2|泰国糯米","8 朵|干香菇|1|8 朵新鲜香菇","1 杯|熟栗子|1|多放些花生","1/2 杯|生花生，泡过|0","2 汤匙|生抽|0","1 茶匙|五香粉|1|1/2 茶匙肉桂粉 + 1/2 茶匙小茴香粉","1 汤匙|植物油|0","20 片|干粽叶|2|干玉米皮","厨房棉绳|绑粽子用|0"],
+  steps:["糯米和花生泡一晚；香菇泡 30 分钟。","香菇和栗子加生抽、五香粉炒香。","沥干的糯米拌入油、少许生抽和泡香菇的水。|米本身先调味，每一口都有咸香味，而不是只有中间有味道。","粽叶里放米、馅料和花生，包好绑紧，小火煮 3 小时。"]}
+ }},
+"mid-autumn":{
+ short:"赏月、团圆，吃圆圆的月饼。",
+ about:"中秋的月亮是一年中最亮的满月，象征圆满和团聚。一家人一起吃饭、赏月，月饼也常被当作礼物送人。北方月饼多是坚果馅；广式月饼皮薄油亮，馅料细腻，有的里面还有一颗像月亮一样的咸蛋黄。",
+ rule:"农历八月十五：秋天丰收时的满月",
+ story:["住在月亮上的嫦娥","神射手后羿得到一颗长生不老药。有一次他外出时，有人想来偷药，他的妻子嫦娥为了保住仙药，只好自己吞了下去。她越飘越高，一直飘到月亮上，从此和玉兔一起住在那里。后羿在满月下摆上她爱吃的食物思念她，从那以后，家人们就在这一天一起抬头赏月。"],
+ v:{
+ n:{d:"薄皮包着酥脆的坚果馅，是北京一带的老口味。",time:"3 小时 + 回油 1 天",yield:"8 个大月饼",
+  ing:["1 1/3 杯|中筋面粉|0","1/2 杯|转化糖浆（golden syrup）|1|浅色玉米糖浆（light corn syrup）","3 汤匙|植物油|0","1/2 茶匙|枧水|2|1/2 茶匙“烤过的小苏打”（小苏打用 250°F 烤 1 小时）","1/2 杯|核桃|0","1/3 杯|杏仁|0","1/4 杯|南瓜子|0","1/4 杯|芝麻|0","1/4 杯|葵花子|0","2 汤匙|糖渍橙皮|1|橙子皮屑 + 1 汤匙蜂蜜","1/3 杯|糖|0","1/3 杯|熟糯米粉|1|炒熟的中筋面粉","3 汤匙|猪油|1|无盐黄油","1 个|蛋黄（刷表面）|0","月饼模具|可选|2|用手捏形，再用叉子压出花纹"],
+  steps:["转化糖浆、油和枧水搅匀，加入面粉稍微揉一下，盖好静置 2 小时。|枧水让饼皮更软，烤出来颜色金黄。","坚果和瓜子烤香后切碎；面粉用干锅炒到浅米色。|熟粉能把坚果黏在一起，馅也不会有生粉味。","坚果、橙皮、糖、熟粉、猪油和 3 汤匙水拌匀，捏起来能成团就好。分成 8 个馅球。","把 8 块面皮压扁，分别包住馅球，放进模具压出花纹，或者用手整形。","烤箱 400°F 烤 5 分钟，刷上加了水的蛋黄液，再烤 12 分钟。|先烤一会儿再刷蛋液，花纹才清楚。","放进密封盒里 1–2 天再吃。|馅里的油会慢慢渗到饼皮里，饼皮变软、变亮，这叫“回油”。"]},
+ nv:{d:"北方坚果月饼，不用猪油，不刷蛋液。",time:"3 小时 + 回油 1 天",yield:"8 个大月饼",
+  ing:["1 1/3 杯|中筋面粉|0","1/2 杯|转化糖浆|1|浅色玉米糖浆","3 汤匙|植物油|0","1/2 茶匙|枧水|2|1/2 茶匙烤过的小苏打","1 1/2 杯|核桃、杏仁和各种瓜子|0","2 汤匙|糖渍橙皮|1|橙子皮屑 + 1 汤匙枫糖浆","1/3 杯|糖|0","1/3 杯|熟糯米粉|1|炒熟的中筋面粉","3 汤匙|椰子油|0","1 汤匙|豆浆 + 1 茶匙糖浆（刷表面）|0"],
+  steps:["和经典版一样做饼皮并静置。","用椰子油代替猪油做馅。|椰子油常温下是固体，同样能把馅黏住。","包馅、整形，400°F 烤 5 分钟。","刷上豆浆糖浆，再烤 12 分钟。|豆浆加糖烤出来的颜色和蛋液很像。","密封放 1–2 天回油。"]},
+ s:{d:"饼皮棕亮，豆沙细腻，切开后中间的咸蛋黄就像一轮满月。",time:"3 小时 + 回油 1 天",yield:"8 个大月饼",
+  ing:["1 1/3 杯|中筋面粉|0","1/2 杯|转化糖浆|1|浅色玉米糖浆","3 汤匙|花生油或植物油|0","1/2 茶匙|枧水|2|1/2 茶匙烤过的小苏打","2 杯|红豆沙|1|2 罐红豆，加 2/3 杯糖和 3 汤匙油炒到浓稠","8 个|咸鸭蛋黄|2|不放（多用一些豆沙）","1 汤匙|绍兴黄酒|2|伏特加或干雪莉酒","1 个|蛋黄（刷表面）|0","月饼模具|可选|2|用手整形，再用叉子压花纹"],
+  steps:["做好饼皮，静置 2 小时。","咸蛋黄刷上黄酒，350°F 烤 8 分钟。|去掉腥味，蛋黄也会变得紧实。","用豆沙把蛋黄包起来，做成 8 个馅球。","用薄薄的饼皮包住馅（皮和馅大约 1:3），放进模具压好。","400°F 烤 5 分钟，刷蛋液，再烤 12 分钟。","放 1–2 天，让饼皮回油变软、变亮。"]},
+ sv:{d:"不用烤，口感软糯，冷藏后吃。香港兴起的新式月饼。纯素。",time:"1 小时 + 冷藏",yield:"8 个小月饼",
+  ing:["1/3 杯|糯米粉|1|日式糯米粉 mochiko","1/3 杯|粘米粉|1|白米粉（rice flour）","3 汤匙|澄粉或玉米淀粉|0","1/3 杯|糖粉|0","3/4 杯|植物奶|0","2 汤匙|椰子油|0","1 杯|红豆沙|1|罐头红豆压碎加糖","2 汤匙|熟糯米粉（防粘用）|1|2 汤匙糯米粉用干锅炒熟","月饼模具|可选|2|小杯子或饼干模具"],
+  steps:["把粉类、糖和植物奶搅匀，再拌入椰子油。","倒进浅盘蒸 20 分钟，中途搅拌一次。|冰皮之后不再烤，所以这一步一定要蒸熟。","趁温热戴手套揉到光滑有弹性，冷藏 30 分钟。","面团和馅各分成 8 份。包好后撒上熟粉，放进模具压出花纹。","至少冷藏 1 小时，2 天内吃完。"]}
+ }},
+"double-ninth":{
+ short:"登高、赏菊、敬老的日子。",
+ about:"在中国传统里，九是吉利的“阳数”，这一天有两个九，所以叫重阳。人们登高、赏菊花，现在它也是老人节，很多人会去看望爷爷奶奶。代表食物是重阳糕，“糕”和“高”谐音，正好呼应登高。北方流行吃羊肉，因为“羊”和“阳”同音；在上海一带，秋天正是吃大闸蟹的时候。",
+ rule:"农历九月初九",
+ story:["登高避灾","东汉时有个年轻人叫桓景，跟着一位仙人学艺。仙人告诉他，九月初九这天他家里会有大灾，让他带全家登上高山，身上插茱萸，喝菊花酒。那天傍晚全家回到家，平安无事。从此九月初九登高成了习俗，节日吃的“糕”，也正好和“高”同音。"],
+ v:{
+ n:{d:"浓郁清澈的羊肉汤配手擀风格的面条。“羊”和节日名里的“阳”同音。",time:"2 小时",yield:"4 人份",
+  ing:["1 1/2 磅|带骨羊肩肉或羊腱|1|牛肩肉或牛腱","1 磅|鲜面条|1|意大利干扁面","1 个小的|白萝卜，切块|1|芜菁（turnip）","4 片|姜|0","3 根|葱|0","2 个|八角|1|一小段肉桂","1 茶匙|花椒粒|2|1/2 茶匙黑胡椒粒","1 1/2 茶匙|盐、白胡椒|0","1 把|香菜|0"],
+  steps:["羊肉冷水下锅，烧开后煮 3 分钟，捞出冲洗干净。|这一步叫焯水，能去掉血水和浮沫，汤更清，膻味也更少。","羊肉放回锅里，加 10 杯水、姜、葱和香料，盖上盖子小火炖 1 1/2 小时。","最后 30 分钟放入萝卜。","捞出羊肉切片，汤里用盐和白胡椒调味。","面条另外煮好放进碗里，放上羊肉和萝卜，浇上热汤，撒上香菜。"]},
+ nv:{d:"松软的多层蒸面糕，夹着红枣和坚果。纯素。",time:"2 小时 30 分钟（大部分时间在发面）",yield:"一个 8 英寸的糕",
+  ing:["3 杯|中筋面粉|0","1 茶匙|即发酵母|0","1 杯|温水|0","3 汤匙|糖|0","15 颗|红枣，去核|2|椰枣（Medjool dates）","1/3 杯|葡萄干|0","1/3 杯|核桃碎|0","几颗|枸杞（装饰用）|1|蔓越莓干"],
+  steps:["面粉、酵母、糖和温水揉成软面团，发酵 1 小时到两倍大。","分成 3 份，每份擀成 8 英寸的圆饼。","一层面饼、一层红枣葡萄干、一层面饼、一层核桃红枣、再盖一层面饼，表面装饰一下。|层层叠叠就是“花糕”的花样，每一层都寓意“步步高”。","再醒 20 分钟，开水上锅蒸 30 分钟。","关火后等 5 分钟再开盖。|温度突然下降，蒸好的面食容易塌。"]},
+ s:{d:"秋天是上海、苏州一带吃蟹的季节。简单清蒸，最能吃出蟹的鲜甜。",time:"35 分钟",yield:"2–4 人份",
+  ing:["4 只|活大闸蟹|2|海鲜柜台的蓝蟹（blue crab）或 1 只珍宝蟹（Dungeness）","4 片|姜，另加 2 汤匙姜末|0","2 汤匙|绍兴黄酒|2|干雪莉酒","1/4 杯|陈醋|2|3 汤匙米醋 + 1 汤匙意大利香醋","1 茶匙|糖|0","1 茶匙|菊花茶（配着喝，可选）|2|任何温和的花草茶"],
+  steps:["在流动的水下用刷子把螃蟹刷干净。","螃蟹肚子朝上放进盘子，铺上姜片，淋上黄酒。|肚子朝上，蟹黄和汤汁就不会流出来。","大火蒸 15 分钟（珍宝蟹蒸 20 分钟）。","姜末、醋和糖调成蘸料。|中国饮食传统认为螃蟹性寒，姜可以中和一下。","趁热上桌，配蘸料和热茶。"]},
+ sv:{d:"南方的重阳糕：松软的多层蒸米糕。纯素。",time:"1 小时",yield:"一个 8 英寸的糕",
+  ing:["1 1/2 杯|糯米粉|1|日式糯米粉 mochiko","1/2 杯|粘米粉|1|白米粉","1/3 杯|糖|0","约 1 杯|水|0","2/3 杯|红豆沙|1|罐头红豆压碎加糖","1 茶匙|干桂花|2|1 茶匙橙子皮屑","2 汤匙|枸杞和葡萄干|1|蔓越莓干"],
+  steps:["粉和糖混合，一点点加水用手搓，搓到像湿沙子一样。|松散的湿粉蒸出来轻盈松软，不会变成一整块死面。","一半粉过筛到抹了油的 8 英寸模具里，铺上豆沙，再把剩下的粉筛在上面。","轻轻抹平，不要压实，撒上桂花和果干。","大火蒸 30 分钟，稍微放凉后切成菱形块。"]}
+ }}
+};
+
 const canSay="speechSynthesis" in window;
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.75;const v=speechSynthesis.getVoices().find(v=>/^zh(-|_)?(CN|Hans)?/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -345,37 +511,120 @@ function upcoming(){
   const t=today();
   return F.map(f=>{const d=f.dates.map(parse).find(x=>x>=t)||parse(f.dates[f.dates.length-1]);return{f,d,days:Math.round((d-t)/864e5)}}).sort((a,b)=>a.d-b.d);
 }
-const away=n=>n===0?"Today!":n===1?"Tomorrow":n<45?`in ${n} days`:`in about ${Math.round(n/30.4)} months`;
-const fmt=d=>`${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 const app=document.getElementById("app");
+
+/* ---------- language ---------- */
+let L=st.get("fk-lang",null);
+if(L!=="en"&&L!=="zh")L="en";
+const isZh=()=>L==="zh";
+const UI={
+ en:{site:"Festival Kitchen",switchTo:"中文",switchAria:"切换到中文",
+  intro:"Cook your way through the Chinese year. No background needed: every festival comes with a short story and four recipes, northern and southern, each with a vegetarian version.",
+  upNext:a=>`Up next · ${a}`,nextAria:n=>`Next festival: ${n}`,start:"Start cooking →",
+  whyTitle:"Why do the dates move?",
+  whyText:"Most of these holidays follow the Chinese lunar calendar, where each month starts at a new moon. So the Spring Festival (Chinese New Year) can land anywhere from late January to mid-February. Below, festivals are listed in the order they will happen next.",
+  north:"North: wheat, dumplings, noodles",south:"South: rice, sticky rice, steamed cakes",
+  calAll:"📅 Add all festivals to my calendar",
+  calAllNote:"Works with Apple Calendar, Google Calendar and Outlook. Each festival reminds you 3 days ahead (time to shop) and the day before (time to prep).",
+  year:"The year ahead",counting:d=>`Counting from today, ${d}.`,next:"Next",
+  back:"← All festivals",nextOn:(d,a)=>`next on <b>${d}</b> (${a})`,hearAria:p=>`Hear ${p} pronounced`,
+  calOne:"📅 Remind me (Apple / Outlook)",gcal:"Add to Google Calendar ↗",calOneNote:"The calendar file reminds you 3 days before (shop) and the day before (prep).",
+  firstNote:"★ Best pick for first-timers",firstPick:"★ First-timer pick",hear:"🔊 Hear it",hearName:"Hear the Chinese name",
+  shop:"Shopping near you",shopNote:"Enter your ZIP code to get quick links to stores near you. Labels show where each item is usually found in the US.",
+  zip:"ZIP code",zipPh:"e.g. 13902",save:"Save",zipErr:"Please enter a 5-digit US ZIP code.",
+  asianNear:z=>`Asian groceries near ${z} ↗`,superNear:z=>`Supermarkets near ${z} ↗`,
+  swapB:"No Asian grocery nearby?",swapT:"Swap in backup ingredients you can find at a regular supermarket.",
+  ingredients:"Ingredients",prog:(g,n)=>`${g} of ${n} already in your kitchen. Check off what you have; the rest becomes your shopping list.`,
+  have:x=>`I have ${x}`,swapped:"· backup",backup:"Backup:",find:(x,z)=>`find ${x} near ${z} ↗`,insteadOf:"Instead of:",
+  copy:"Copy shopping list",clear:"Clear checks",copied:"Copied to your clipboard.",copyBlocked:"Copy was blocked here, so select the text below and copy it.",
+  haveAll:"You have everything!",backupParen:b=>` (backup: ${b})`,
+  steps:"Steps",cmGo:"▶ Start cooking mode",cmNote:"One big step at a time, built-in timers, and your screen stays awake.",
+  stepOf:(i,n)=>`Step ${i} of ${n}`,timer:l=>`⏱ Start ${l} timer`,showIng:"Show ingredients ▾",awake:"Screen will stay awake while cooking mode is open.",
+  prev:"← Back",nextStep:"Next step →",finish:"Finish 🎉",done:"Done!",stepN:i=>`Step ${i}`,timerDone:"Timer done",closeCm:"Close cooking mode",removeTimer:"Remove timer",
+  icsLink:"Recipes and shopping list:",ics3:n=>`${n} is in 3 days. Time to buy ingredients!`,ics1:n=>`${n} is tomorrow. Soak, marinate and prep tonight!`,
+  foot:"Festival dates follow the Chinese lunar calendar (Winter Solstice and Qingming follow the sun), so they move each year. Store availability labels describe what is typical in US grocery stores; this site cannot see any store's real shelves, so call ahead or use the search links for a specific item.",
+  away:n=>n===0?"Today!":n===1?"Tomorrow":n<45?`in ${n} days`:`in about ${Math.round(n/30.4)} months`,
+  date:d=>`${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,monYear:d=>`${MON[d.getMonth()]} ${d.getFullYear()}`,
+  tier:["Any supermarket","Big supermarket · international aisle","Asian grocery"],
+  ver:{n:"North",s:"South",nv:"North · vegetarian",sv:"South · vegetarian"},lvn:["","Easy","Medium","Weekend project"]},
+ zh:{site:"节日厨房",switchTo:"English",switchAria:"Switch to English",
+  intro:"跟着中国的节日，一道一道学做菜。不需要任何文化背景：每个节日都有一个小故事和四份食谱，北方、南方各一道，每道都有素食版本。",
+  upNext:a=>`下一个节日 · ${a}`,nextAria:n=>`下一个节日：${n}`,start:"开始做菜 →",
+  whyTitle:"为什么每年日期都不一样？",
+  whyText:"这些节日大多按中国农历计算，农历每个月从新月那天开始，所以春节可能落在 1 月下旬到 2 月中旬之间的任何一天。下面的节日按接下来发生的先后顺序排列。",
+  north:"北方：面食、饺子、面条",south:"南方：米饭、糯米、蒸糕",
+  calAll:"📅 把所有节日加进我的日历",
+  calAllNote:"支持 Apple 日历、Google 日历和 Outlook。每个节日会提前 3 天提醒你买菜，前一天提醒你备料。",
+  year:"接下来的一年",counting:d=>`从今天 ${d} 开始算。`,next:"最近",
+  back:"← 所有节日",nextOn:(d,a)=>`下一次是 <b>${d}</b>（${a}）`,hearAria:p=>`听 ${p} 的读音`,
+  calOne:"📅 提醒我（Apple / Outlook）",gcal:"添加到 Google 日历 ↗",calOneNote:"日历文件会提前 3 天提醒你买菜，前一天提醒你备料。",
+  firstNote:"★ 最适合新手的一道",firstPick:"★ 新手首选",hear:"🔊 听读音",hearName:"听中文名的读音",
+  shop:"附近哪里买",shopNote:"输入邮编（ZIP code），就能快速找到附近的商店。每样食材旁边的标签，表示在美国通常去哪里买。",
+  zip:"邮编（ZIP code）",zipPh:"例如 13902",save:"保存",zipErr:"请输入 5 位数的美国邮编。",
+  asianNear:z=>`${z} 附近的亚洲超市 ↗`,superNear:z=>`${z} 附近的超市 ↗`,
+  swapB:"附近没有亚洲超市？",swapT:"把需要去亚洲超市买的食材，换成普通超市就能买到的替代品。",
+  ingredients:"食材",prog:(g,n)=>`${n} 样食材里，家里已经有 ${g} 样。把有的勾上，剩下的就是你的购物清单。`,
+  have:x=>`我有${x}`,swapped:"· 替代品",backup:"替代：",find:(x,z)=>`在 ${z} 附近找 ${x} ↗`,insteadOf:"原本是：",
+  copy:"复制购物清单",clear:"清除勾选",copied:"已复制到剪贴板。",copyBlocked:"这里不能自动复制，请选中下面的文字手动复制。",
+  haveAll:"食材都齐了！",backupParen:b=>`（替代：${b}）`,
+  steps:"步骤",cmGo:"▶ 进入做菜模式",cmNote:"一次只显示一步，自带计时器，屏幕不会自动熄灭。",
+  stepOf:(i,n)=>`第 ${i} 步，共 ${n} 步`,timer:l=>`⏱ 计时 ${l}`,showIng:"查看食材 ▾",awake:"做菜模式打开时，屏幕会保持常亮。",
+  prev:"← 上一步",nextStep:"下一步 →",finish:"完成 🎉",done:"时间到！",stepN:i=>`第 ${i} 步`,timerDone:"计时结束",closeCm:"关闭做菜模式",removeTimer:"删除计时器",
+  icsLink:"食谱和购物清单：",ics3:n=>`还有 3 天就是${n}，该去买食材了！`,ics1:n=>`明天就是${n}，今晚记得泡米、腌肉、备料！`,
+  foot:"节日日期按中国农历计算（冬至和清明按太阳计算），所以每年都不一样。食材标签表示在美国超市通常能不能买到；本网站看不到商店的实际库存，买特定食材前可以先打电话问问，或者用搜索链接查一下。",
+  away:n=>n===0?"就是今天！":n===1?"明天":n<45?`还有 ${n} 天`:`大约 ${Math.round(n/30.4)} 个月后`,
+  date:d=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`,monYear:d=>`${d.getFullYear()}年${d.getMonth()+1}月`,
+  tier:["任何超市都有","大型超市 · 国际食品区","亚洲超市"],
+  ver:{n:"北方",s:"南方",nv:"北方 · 素食",sv:"南方 · 素食"},lvn:["","简单","中等","周末大工程"]}
+};
+const T=k=>UI[L][k];
+const away=n=>T("away")(n);
+const fmt=d=>T("date")(d);
+const FN=f=>isZh()?f.zh:f.en;          // festival name in current language
+const FN2=f=>isZh()?f.en:f.zh;         // the other-language name, shown small
+const FX=(f,k)=>isZh()?ZH[f.id][k]:f[k];
+const STO=f=>isZh()?ZH[f.id].story:STORY[f.id];
+function RC(f,v){
+  const b=f.v[v];
+  if(!isZh())return Object.assign({},b,{sub:b.zh,enIng:b.ing});
+  const z=ZH[f.id].v[v];
+  return {t:b.zh,sub:b.t,zh:b.zh,d:z.d,time:z.time,yield:z.yield,note:z.note,tip:z.tip,ing:z.ing,steps:z.steps,enIng:b.ing};
+}
+function applyLang(){
+  document.documentElement.lang=isZh()?"zh-CN":"en";
+  const ft=document.getElementById("foot");if(ft)ft.textContent=T("foot");
+}
+const langBtn=()=>`<button class="langbtn" id="langBtn" aria-label="${T("switchAria")}">${T("switchTo")}</button>`;
+function bindLang(){const b=document.getElementById("langBtn");if(b)b.onclick=()=>{L=isZh()?"en":"zh";st.set("fk-lang",L);applyLang();const y=window.scrollY;route();window.scrollTo(0,y)}}
 
 function home(){
   const u=upcoming(),nx=u[0];
   app.innerHTML=`<header class="top band"><div class="wrap">
-  <div class="brand"><div><h1>Festival Kitchen</h1><p>Cook your way through the Chinese year. No background needed: every festival comes with a short story and four recipes, northern and southern, each with a vegetarian version.</p></div></div>
+  <div class="brand"><div><h1>${T("site")}</h1><p>${T("intro")}</p></div>${langBtn()}</div>
   <div class="hero">
-    <a class="page" href="#${nx.f.id}" aria-label="Next festival: ${esc(nx.f.en)}">
-      <span class="ribbon">Up next · ${away(nx.days)}</span>
+    <a class="page" href="#${nx.f.id}" aria-label="${esc(T("nextAria")(FN(nx.f)))}">
+      <span class="ribbon">${T("upNext")(away(nx.days))}</span>
       <div class="day">${nx.d.getDate()}</div>
-      <div class="mon">${MON[nx.d.getMonth()]} ${nx.d.getFullYear()}</div>
-      <div class="nm"><h2>${esc(nx.f.en)}</h2><span class="zh">${nx.f.zh}</span></div>
-      <div class="cd">${esc(nx.f.short)}</div>
-      <span class="go">Start cooking →</span>
+      <div class="mon">${T("monYear")(nx.d)}</div>
+      <div class="nm"><h2>${esc(FN(nx.f))}</h2><span class="${isZh()?"alt":"zh"}">${esc(FN2(nx.f))}</span></div>
+      <div class="cd">${esc(FX(nx.f,"short"))}</div>
+      <span class="go">${T("start")}</span>
     </a>
-    <div class="heroText"><h2>Why do the dates move?</h2>
-      <p>Most of these holidays follow the Chinese lunar calendar, where each month starts at a new moon. So Chinese New Year can land anywhere from late January to mid-February. Below, festivals are listed in the order they will happen next.</p>
-      <div class="legend"><span>North: wheat, dumplings, noodles</span><span>South: rice, sticky rice, steamed cakes</span></div>
-      <div class="calbar"><button id="calAll">📅 Add all festivals to my calendar</button>
-      <small>Works with Apple Calendar, Google Calendar and Outlook. Each festival reminds you 3 days ahead (time to shop) and the day before (time to prep).</small></div>
+    <div class="heroText"><h2>${T("whyTitle")}</h2>
+      <p>${T("whyText")}</p>
+      <div class="legend"><span>${T("north")}</span><span>${T("south")}</span></div>
+      <div class="calbar"><button id="calAll">${T("calAll")}</button>
+      <small>${T("calAllNote")}</small></div>
     </div>
   </div></div></header>
-  <main class="band"><div class="wrap sect"><h2>The year ahead</h2><p class="sm">Counting from today, ${fmt(today())}.</p>
+  <main class="band"><div class="wrap sect"><h2>${T("year")}</h2><p class="sm">${T("counting")(fmt(today()))}</p>
   <div class="list">${u.map((x,i)=>`<a class="row${i?"":" next"}" href="#${x.f.id}">
-    <div class="dt"><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]} ${x.d.getFullYear()}</small></div>
-    <div><h3>${esc(x.f.en)}<span class="zh">${x.f.zh}</span>${i?"":'<span class="tag">Next</span>'}</h3><p>${esc(x.f.short)}</p></div>
+    <div class="dt"><b>${x.d.getDate()}</b><small>${T("monYear")(x.d)}</small></div>
+    <div><h3>${esc(FN(x.f))}<span class="${isZh()?"alt":"zh"}">${esc(FN2(x.f))}</span>${i?"":`<span class="tag">${T("next")}</span>`}</h3><p>${esc(FX(x.f,"short"))}</p></div>
     <div class="away">${away(x.days)}</div></a>`).join("")}</div></div></main>`;
   document.getElementById("calAll").onclick=()=>dlICS(u.map(x=>({f:x.f,d:x.d})),"chinese-festivals.ics");
-  document.title="Festival Kitchen";window.scrollTo(0,0);
+  bindLang();
+  document.title=T("site");window.scrollTo(0,0);
 }
 
 /* ---------- calendar ---------- */
@@ -385,104 +634,106 @@ const siteUrl=id=>location.href.split("#")[0]+"#"+id;
 const icsTxt=s=>s.replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
 function dlICS(items,name){
   const stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
-  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Festival Kitchen//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  const C=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Festival Kitchen//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
   items.forEach(({f,d})=>{
-    const desc=`${f.short}\nRecipes and shopping list: ${siteUrl(f.id)}`;
-    L.push("BEGIN:VEVENT",`UID:${f.id}-${ymd(d)}@festival-kitchen`,`DTSTAMP:${stamp}`,
+    const desc=`${FX(f,"short")}\n${T("icsLink")} ${siteUrl(f.id)}`;
+    C.push("BEGIN:VEVENT",`UID:${f.id}-${ymd(d)}@festival-kitchen`,`DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${ymd(d)}`,`DTEND;VALUE=DATE:${ymd(plus1(d))}`,
-      `SUMMARY:${icsTxt(f.en+" "+f.zh)}`,`DESCRIPTION:${icsTxt(desc)}`,`URL:${siteUrl(f.id)}`,
-      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt(f.en+" is in 3 days. Time to buy ingredients!")}`,"TRIGGER:-P2DT15H","END:VALARM",
-      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt(f.en+" is tomorrow. Soak, marinate and prep tonight!")}`,"TRIGGER:-PT15H","END:VALARM",
+      `SUMMARY:${icsTxt(FN(f)+" "+FN2(f))}`,`DESCRIPTION:${icsTxt(desc)}`,`URL:${siteUrl(f.id)}`,
+      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt(T("ics3")(FN(f)))}`,"TRIGGER:-P2DT15H","END:VALARM",
+      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt(T("ics1")(FN(f)))}`,"TRIGGER:-PT15H","END:VALARM",
       "END:VEVENT")});
-  L.push("END:VCALENDAR");
-  const url=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));
+  C.push("END:VCALENDAR");
+  const url=URL.createObjectURL(new Blob([C.join("\r\n")],{type:"text/calendar"}));
   const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-const gcal=(f,d)=>"https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:`${f.en} ${f.zh}`,dates:`${ymd(d)}/${ymd(plus1(d))}`,details:`${f.short}\nRecipes and shopping list: ${siteUrl(f.id)}`}).toString();
+const gcal=(f,d)=>"https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:`${FN(f)} ${FN2(f)}`,dates:`${ymd(d)}/${ymd(plus1(d))}`,details:`${FX(f,"short")}\n${T("icsLink")} ${siteUrl(f.id)}`}).toString();
 
 let cur={f:null,v:"n"};
 function festival(f){
-  const u=upcoming().find(x=>x.f===f);
+  const u=upcoming().find(x=>x.f===f),S=STO(f);
   cur={f,v:st.get("fk-ver-"+f.id,"n")};
   app.innerHTML=`<header class="top band"><div class="wrap">
-    <a class="back" href="#">← All festivals</a>
-    <div class="fhead"><div><h1>${esc(f.en)}</h1><p>${canSay?`<button class="say" id="sayF" aria-label="Hear ${f.py} pronounced">🔊 ${f.py}</button>`:`<b>${f.py}</b>`} · next on <b>${fmt(u.d)}</b> (${away(u.days)})</p><p>${esc(f.about)}</p>
-    <div class="facts"><span>${esc(f.rule)}</span></div>
-    <div class="calbar"><button id="calOne">📅 Remind me (Apple / Outlook)</button><a href="${gcal(f,u.d)}" target="_blank" rel="noopener">Add to Google Calendar ↗</a>
-    <small>The calendar file reminds you 3 days before (shop) and the day before (prep).</small></div></div><div class="big zh" aria-hidden="true">${f.zh}</div></div>
+    <div class="brand"><a class="back" href="#">${T("back")}</a>${langBtn()}</div>
+    <div class="fhead"><div><h1>${esc(FN(f))}</h1><p>${canSay?`<button class="say" id="sayF" aria-label="${esc(T("hearAria")(f.py))}">🔊 ${f.py}</button>`:`<b>${f.py}</b>`} · ${T("nextOn")(fmt(u.d),away(u.days))}</p><p>${esc(FX(f,"about"))}</p>
+    <div class="facts"><span>${esc(FX(f,"rule"))}</span></div>
+    <div class="calbar"><button id="calOne">${T("calOne")}</button><a href="${gcal(f,u.d)}" target="_blank" rel="noopener">${T("gcal")}</a>
+    <small>${T("calOneNote")}</small></div></div><div class="big ${isZh()?"alt":"zh"}" aria-hidden="true">${isZh()?esc(f.en):f.zh}</div></div>
   </div></header>
   <main class="band"><div class="wrap">
-    <div class="story"><div class="seal zh" aria-hidden="true">${f.zh[0]}</div><div><h3>${esc(STORY[f.id][0])}</h3><p>${esc(STORY[f.id][1])}</p></div></div>
-    <div class="tabs" role="tablist">${VER.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${k===cur.v}" data-v="${k}">${l}${LV[f.id].first===k?" ★":""}</button>`).join("")}</div>
-    <p class="sm" style="margin:-12px 0 20px">★ Best pick for first-timers</p>
+    <div class="story"><div class="seal zh" aria-hidden="true">${f.zh[0]}</div><div><h3>${esc(S[0])}</h3><p>${esc(S[1])}</p></div></div>
+    <div class="tabs" role="tablist">${VER.map(([k])=>`<button role="tab" id="tab-${k}" aria-selected="${k===cur.v}" data-v="${k}">${T("ver")[k]}${LV[f.id].first===k?" ★":""}</button>`).join("")}</div>
+    <p class="sm" style="margin:-12px 0 20px">${T("firstNote")}</p>
     <div id="rec"></div></div></main>`;
   app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cur.v=b.dataset.v;st.set("fk-ver-"+f.id,cur.v);app.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));recipe()});
   if(canSay)document.getElementById("sayF").onclick=()=>say(f.zh);
   document.getElementById("calOne").onclick=()=>dlICS([{f,d:u.d}],f.id+".ics");
-  document.title=f.en+" · Festival Kitchen";window.scrollTo(0,0);
+  bindLang();
+  document.title=FN(f)+" · "+T("site");window.scrollTo(0,0);
   recipe();
 }
 
 function recipe(){
-  const f=cur.f,r=f.v[cur.v],key=`fk-chk-${f.id}-${cur.v}`;
+  const f=cur.f,r=RC(f,cur.v),key=`fk-chk-${f.id}-${cur.v}`,TI=T("tier");
   const zip=st.get("fk-zip",""),bk=st.get("fk-backup",false);
-  const ing=r.ing.map((s,i)=>{const[q,n,t,b]=s.split("|");return{i,q,n,t:+t,b}});
+  const ing=r.ing.map((s,i)=>{const[q,n,t,b]=s.split("|");const en=(r.enIng[i]||"").split("|")[1]||n;return{i,q,n,t:+t,b,en}});
   let got=st.get(key,[]);
   const el=document.getElementById("rec");
   const mapQ=q=>`https://www.google.com/maps/search/${encodeURIComponent(q+" near "+zip)}`;
   const shown=x=>(bk&&x.t===2&&x.b)?x.b:x.n;
+  const lv=LV[f.id][cur.v];
   el.innerHTML=`<div class="recipe">
   <div>
     ${IMG[f.id]&&IMG[f.id][cur.v]?`<img class="dish" src="${IMG[f.id][cur.v]}" alt="${esc(r.t)}">`:""}
-    <div class="rtitle"><h2>${esc(r.t)}</h2><div class="zh">${r.zh}${canSay?`<button class="say sm2" id="sayR" aria-label="Hear the Chinese name">🔊 Hear it</button>`:""}</div><p>${esc(r.d)}</p>
-    <div class="meta"><span class="lvl lv${LV[f.id][cur.v]}">${LVN[LV[f.id][cur.v]]}</span>${LV[f.id].first===cur.v?'<span class="firstpick">★ First-timer pick</span>':""}<span>⏱ ${esc(r.time)}</span><span>🍽 ${esc(r.yield)}</span></div>
+    <div class="rtitle"><h2>${esc(r.t)}</h2><div class="${isZh()?"alt":"zh"}">${esc(r.sub)}${canSay?`<button class="say sm2" id="sayR" aria-label="${T("hearName")}">${T("hear")}</button>`:""}</div><p>${esc(r.d)}</p>
+    <div class="meta"><span class="lvl lv${lv}">${T("lvn")[lv]}</span>${LV[f.id].first===cur.v?`<span class="firstpick">${T("firstPick")}</span>`:""}<span>⏱ ${esc(r.time)}</span><span>🍽 ${esc(r.yield)}</span></div>
     ${r.note?`<div class="note">${esc(r.note)}</div>`:""}</div>
     <div class="box" style="margin-top:20px">
-      <h3>Shopping near you</h3>
-      <p class="sm">Enter your ZIP code to get quick links to stores near you. Labels show where each item is usually found in the US.</p>
-      <form class="zip" id="zipf"><label class="sm" for="zipi" style="width:100%">ZIP code</label><input id="zipi" inputmode="numeric" maxlength="5" placeholder="e.g. 13902" value="${esc(zip)}"><button class="btn">Save</button></form>
+      <h3>${T("shop")}</h3>
+      <p class="sm">${T("shopNote")}</p>
+      <form class="zip" id="zipf"><label class="sm" for="zipi" style="width:100%">${T("zip")}</label><input id="zipi" inputmode="numeric" maxlength="5" placeholder="${T("zipPh")}" value="${esc(zip)}"><button class="btn">${T("save")}</button></form>
       <div id="ziperr" class="sm" role="alert"></div>
-      ${zip?`<div class="links"><a href="${mapQ("Asian grocery store")}" target="_blank" rel="noopener">Asian groceries near ${esc(zip)} ↗</a><a href="${mapQ("supermarket")}" target="_blank" rel="noopener">Supermarkets near ${esc(zip)} ↗</a></div>`:""}
-      <label class="switch"><input type="checkbox" id="bkt" ${bk?"checked":""}><span><b>No Asian grocery nearby?</b> Swap in backup ingredients you can find at a regular supermarket.</span></label>
-      <div class="legend" style="margin:0">${TIER.map((t,i)=>`<span class="av av${i}" style="margin:0 10px 0 0">● ${t}</span>`).join("")}</div>
+      ${zip?`<div class="links"><a href="${mapQ("Asian grocery store")}" target="_blank" rel="noopener">${esc(T("asianNear")(zip))}</a><a href="${mapQ("supermarket")}" target="_blank" rel="noopener">${esc(T("superNear")(zip))}</a></div>`:""}
+      <label class="switch"><input type="checkbox" id="bkt" ${bk?"checked":""}><span><b>${T("swapB")}</b> ${T("swapT")}</span></label>
+      <div class="legend" style="margin:0">${TI.map((t,i)=>`<span class="av av${i}" style="margin:0 10px 0 0">● ${t}</span>`).join("")}</div>
     </div>
   </div>
   <div>
     <div class="box">
-      <h3>Ingredients</h3>
+      <h3>${T("ingredients")}</h3>
       <p class="sm" id="pc"></p><div class="prog"><i id="pb"></i></div>
       <ul class="ing">${ing.map(x=>{const sw=bk&&x.t===2&&x.b;return`<li class="${got.includes(x.i)?"got":""}" data-i="${x.i}">
-        <label><input type="checkbox" ${got.includes(x.i)?"checked":""} aria-label="I have ${esc(shown(x))}"><span class="nmx"><span class="q">${esc(x.q)}</span> ${esc(shown(x))}
-        ${sw?'<span class="swapped">· backup</span>':`<span class="av av${x.t}">● ${TIER[x.t]}</span>`}</span></label>
-        ${x.t>0&&x.b&&!sw?`<div class="bk">Backup: <b>${esc(x.b)}</b>${zip?` · <a href="${mapQ(x.n)}" target="_blank" rel="noopener">find ${esc(x.n.split(",")[0])} near ${esc(zip)} ↗</a>`:""}</div>`:""}
-        ${sw?`<div class="bk">Instead of: ${esc(x.n)}</div>`:""}</li>`}).join("")}</ul>
-      <div class="links" style="margin-top:14px"><button class="btn" id="cp">Copy shopping list</button><button class="btn ghost" id="clr">Clear checks</button></div>
+        <label><input type="checkbox" ${got.includes(x.i)?"checked":""} aria-label="${esc(T("have")(shown(x)))}"><span class="nmx"><span class="q">${esc(x.q)}</span> ${esc(shown(x))}
+        ${sw?`<span class="swapped">${T("swapped")}</span>`:`<span class="av av${x.t}">● ${TI[x.t]}</span>`}</span></label>
+        ${x.t>0&&x.b&&!sw?`<div class="bk">${T("backup")} <b>${esc(x.b)}</b>${zip?` · <a href="${mapQ(x.en)}" target="_blank" rel="noopener">${esc(T("find")(x.n.split(/[,，（(]/)[0],zip))}</a>`:""}</div>`:""}
+        ${sw?`<div class="bk">${T("insteadOf")} ${esc(x.n)}</div>`:""}</li>`}).join("")}</ul>
+      <div class="links" style="margin-top:14px"><button class="btn" id="cp">${T("copy")}</button><button class="btn ghost" id="clr">${T("clear")}</button></div>
       <div id="cpo"></div>
     </div>
-    <div class="box" style="margin-top:20px"><h3>Steps</h3>
-      <button class="btn cmbtn" id="cmGo">▶ Start cooking mode</button>
-      <p class="sm" style="margin:-6px 0 14px">One big step at a time, built-in timers, and your screen stays awake.</p>
+    <div class="box" style="margin-top:20px"><h3>${T("steps")}</h3>
+      <button class="btn cmbtn" id="cmGo">${T("cmGo")}</button>
+      <p class="sm" style="margin:-6px 0 14px">${T("cmNote")}</p>
       <ol class="steps">${r.steps.map(s=>{const[a,w]=s.split("|");return`<li>${esc(a)}${w?`<span class="why">${esc(w)}</span>`:""}</li>`}).join("")}</ol>
       ${r.tip?`<div class="note">${esc(r.tip)}</div>`:""}
     </div>
   </div></div>`;
-  const prog=()=>{document.getElementById("pc").textContent=`${got.length} of ${ing.length} already in your kitchen. Check off what you have; the rest becomes your shopping list.`;document.getElementById("pb").style.width=(got.length/ing.length*100)+"%"};
+  const prog=()=>{document.getElementById("pc").textContent=T("prog")(got.length,ing.length);document.getElementById("pb").style.width=(got.length/ing.length*100)+"%"};
   prog();
   if(canSay)document.getElementById("sayR").onclick=()=>say(r.zh);
   document.getElementById("cmGo").onclick=()=>cookOpen(f,r,ing.map(x=>`${x.q} ${shown(x)}`));
   el.querySelectorAll("ul.ing li").forEach(li=>{const cb=li.querySelector("input");cb.onchange=()=>{const i=+li.dataset.i;got=cb.checked?[...new Set([...got,i])]:got.filter(x=>x!==i);li.classList.toggle("got",cb.checked);st.set(key,got);prog()}});
   document.getElementById("zipf").onsubmit=e=>{e.preventDefault();const v=document.getElementById("zipi").value.trim();
-    if(v&&!/^\d{5}$/.test(v)){document.getElementById("ziperr").textContent="Please enter a 5-digit US ZIP code.";return}
+    if(v&&!/^\d{5}$/.test(v)){document.getElementById("ziperr").textContent=T("zipErr");return}
     st.set("fk-zip",v);recipe()};
   document.getElementById("bkt").onchange=e=>{st.set("fk-backup",e.target.checked);recipe()};
   document.getElementById("clr").onclick=()=>{got=[];st.set(key,got);recipe()};
   document.getElementById("cp").onclick=async()=>{
     const need=ing.filter(x=>!got.includes(x.i));
-    const txt=`${f.en}: ${r.t}\n`+(need.length?need.map(x=>`- ${x.q} ${shown(x)}${x.t===2&&!bk&&x.b?` (backup: ${x.b})`:""}`).join("\n"):"You have everything!");
+    const txt=`${FN(f)}: ${r.t}\n`+(need.length?need.map(x=>`- ${x.q} ${shown(x)}${x.t===2&&!bk&&x.b?T("backupParen")(x.b):""}`).join("\n"):T("haveAll"));
     const o=document.getElementById("cpo");
-    try{await navigator.clipboard.writeText(txt);o.innerHTML='<p class="sm">Copied to your clipboard.</p>'}
-    catch(e){o.innerHTML='<p class="sm">Copy was blocked here, so select the text below and copy it.</p><textarea readonly></textarea>';o.querySelector("textarea").value=txt;o.querySelector("textarea").select()}
+    try{await navigator.clipboard.writeText(txt);o.innerHTML=`<p class="sm">${T("copied")}</p>`}
+    catch(e){o.innerHTML=`<p class="sm">${T("copyBlocked")}</p><textarea readonly></textarea>`;o.querySelector("textarea").value=txt;o.querySelector("textarea").select()}
   };
 }
 
@@ -490,9 +741,10 @@ function recipe(){
 const cm=document.createElement("div");cm.className="cm";cm.hidden=true;cm.setAttribute("role","dialog");cm.setAttribute("aria-modal","true");document.body.appendChild(cm);
 let ck={r:null,i:0,ing:[]},timers=[],tick=null,lock=null,actx=null;
 const num=s=>s.trim().split(/\s+/).reduce((a,p)=>a+(p.includes("/")?p.split("/")[0]/p.split("/")[1]:+p),0);
+const UNIT={second:1,minute:60,hour:3600,"秒":1,"分钟":60,"小时":3600};
 function durations(text){
-  const out=[],re=/(\d+(?: \d\/\d)?)(?:\s*[–-]\s*(\d+(?: \d\/\d)?))?\s*(second|minute|hour)s?/gi;let m;
-  while(m=re.exec(text)){const mult={second:1,minute:60,hour:3600}[m[3].toLowerCase()];const lo=num(m[1]);
+  const out=[],re=/(\d+(?: \d\/\d)?)(?:\s*[–-]\s*(\d+(?: \d\/\d)?))?\s*(second|minute|hour|秒|分钟|小时)s?/gi;let m;
+  while(m=re.exec(text)){const mult=UNIT[m[3].toLowerCase()];const lo=num(m[1]);
     if(lo>0)out.push({sec:Math.round(lo*mult),label:m[0].replace(/\s+/g," ")})}
   return out;
 }
@@ -501,36 +753,36 @@ async function keepAwake(){try{if("wakeLock" in navigator&&!lock){lock=await nav
 document.addEventListener("visibilitychange",()=>{if(!cm.hidden&&document.visibilityState==="visible")keepAwake()});
 function beep(){try{if(!actx)return;[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
 function ring(t){beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
-  try{if("Notification" in window&&Notification.permission==="granted")new Notification("Timer done",{body:t.name})}catch(e){}}
+  try{if("Notification" in window&&Notification.permission==="granted")new Notification(T("timerDone"),{body:t.name})}catch(e){}}
 function startTimer(d){
   try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
   try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(()=>{})}catch(e){}
-  timers.push({id:Date.now()+Math.random(),end:Date.now()+d.sec*1000,name:`Step ${ck.i+1}: ${d.label}`,done:false});
+  timers.push({id:Date.now()+Math.random(),end:Date.now()+d.sec*1000,name:`${T("stepN")(ck.i+1)}: ${d.label}`,done:false});
   if(!tick)tick=setInterval(drawTimers,1000);drawTimers();
 }
 function drawTimers(){
   const box=document.getElementById("cmT");if(!box)return;
   timers.forEach(t=>{if(!t.done&&Date.now()>=t.end){t.done=true;ring(t)}});
-  box.innerHTML=timers.map(t=>`<span class="tm${t.done?" done":""}">${esc(t.name)} · ${t.done?"Done!":mmss(Math.ceil((t.end-Date.now())/1000))}<button data-x="${t.id}" aria-label="Remove timer">✕</button></span>`).join("");
+  box.innerHTML=timers.map(t=>`<span class="tm${t.done?" done":""}">${esc(t.name)} · ${t.done?T("done"):mmss(Math.ceil((t.end-Date.now())/1000))}<button data-x="${t.id}" aria-label="${T("removeTimer")}">✕</button></span>`).join("");
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{timers=timers.filter(t=>String(t.id)!==b.dataset.x);drawTimers()});
   if(!timers.length&&tick){clearInterval(tick);tick=null}
 }
 function cookDraw(){
   const r=ck.r,n=r.steps.length,[a,w]=r.steps[ck.i].split("|");
   cm.querySelector(".cmbar i").style.width=((ck.i+1)/n*100)+"%";
-  cm.querySelector(".cmb").innerHTML=`<div class="wrapc"><div class="cmn">Step ${ck.i+1} of ${n}</div><p class="cmt">${esc(a)}</p>${w?`<div class="cmw">${esc(w)}</div>`:""}
-   <div class="tbtns">${durations(a).map((d,j)=>`<button class="tbtn" data-j="${j}">⏱ Start ${esc(d.label)} timer</button>`).join("")}</div>
-   <details class="cmi"><summary>Show ingredients ▾</summary><ul>${ck.ing.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details></div>`;
+  cm.querySelector(".cmb").innerHTML=`<div class="wrapc"><div class="cmn">${T("stepOf")(ck.i+1,n)}</div><p class="cmt">${esc(a)}</p>${w?`<div class="cmw">${esc(w)}</div>`:""}
+   <div class="tbtns">${durations(a).map((d,j)=>`<button class="tbtn" data-j="${j}">${esc(T("timer")(d.label))}</button>`).join("")}</div>
+   <details class="cmi"><summary>${T("showIng")}</summary><ul>${ck.ing.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details></div>`;
   const ds=durations(a);cm.querySelectorAll(".tbtn").forEach(b=>b.onclick=()=>startTimer(ds[+b.dataset.j]));
   cm.querySelector("#cmP").disabled=ck.i===0;
-  cm.querySelector("#cmN").textContent=ck.i===n-1?"Finish 🎉":"Next step →";
+  cm.querySelector("#cmN").textContent=ck.i===n-1?T("finish"):T("nextStep");
   cm.querySelector(".cmb").scrollTop=0;
 }
 function cookOpen(f,r,ing){
   ck={r,i:0,ing};
-  cm.innerHTML=`<div class="cmh"><b>${esc(r.t)}</b><button id="cmX" aria-label="Close cooking mode">✕</button></div><div class="cmbar"><i></i></div><div class="cmb"></div>
-   <div><div class="timers" id="cmT"></div><div class="wl">${"wakeLock" in navigator?"Screen will stay awake while cooking mode is open.":""}</div>
-   <div class="cmf"><button class="btn ghost" id="cmP">← Back</button><button class="btn" id="cmN">Next step →</button></div></div>`;
+  cm.innerHTML=`<div class="cmh"><b>${esc(r.t)}</b><button id="cmX" aria-label="${T("closeCm")}">✕</button></div><div class="cmbar"><i></i></div><div class="cmb"></div>
+   <div><div class="timers" id="cmT"></div><div class="wl">${"wakeLock" in navigator?T("awake"):""}</div>
+   <div class="cmf"><button class="btn ghost" id="cmP">${T("prev")}</button><button class="btn" id="cmN">${T("nextStep")}</button></div></div>`;
   cm.hidden=false;document.body.style.overflow="hidden";
   cm.querySelector("#cmX").onclick=cookClose;
   cm.querySelector("#cmP").onclick=()=>{if(ck.i>0){ck.i--;cookDraw()}};
@@ -541,7 +793,9 @@ function cookClose(){cm.hidden=true;document.body.style.overflow="";try{lock&&lo
 addEventListener("keydown",e=>{if(cm.hidden)return;if(e.key==="Escape")cookClose();else if(e.key==="ArrowRight")cm.querySelector("#cmN").click();else if(e.key==="ArrowLeft")cm.querySelector("#cmP").click()});
 
 function route(){if(!cm.hidden)cookClose();const id=location.hash.slice(1);const f=F.find(x=>x.id===id);f?festival(f):home()}
+applyLang();
 addEventListener("hashchange",route);route();
+
 }
 </script>
 </body>
